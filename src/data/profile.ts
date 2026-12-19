@@ -19,6 +19,7 @@ export const profile: Profile = {
   bio: [
     'I am an MEP and mechanical engineer with 4+ years of experience across high-rise and building services projects in Saudi Arabia and Sri Lanka. My work sits where mechanical systems, controls and daily operations meet — HVAC plants, LV electrical distribution, plumbing, fire protection and the BMS/IBMS layer that ties them together.',
     'Currently I provide BMS operation and technical support at Dr. Sulaiman Al Habib Medical Group in Riyadh, one of Saudi Arabia’s largest private hospital groups. The facility runs 24/7, and my focus is keeping critical systems above 99.5% availability through trend analysis, chiller and VFD optimisation, alarm management and disciplined coordination with contractors and multidisciplinary teams.',
+'Previously I worked as BMS & ELV Engineer at Awtad, supporting building management systems and extra-low-voltage infrastructure for commercial and residential projects.',
     'Alongside operations, I am pursuing a B.Tech (Hons) in Mechanical Engineering and building a research practice around smart HVAC, IoT-enabled building management and energy efficiency. I write about the practical side of building automation — not just how systems are designed, but how they actually behave once a building is occupied.',
   ],
   location: CONTACT_LOCATION,
