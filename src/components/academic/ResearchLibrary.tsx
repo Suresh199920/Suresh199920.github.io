@@ -90,7 +90,7 @@ export function ResearchLibrary({ papers }: { papers: ResearchPaper[] }) {
           {filtered.map((paper, index) => (
             <article
               key={paper.slug}
-              className={`group glass card-lift relative flex flex-col overflow-hidden rounded-3xl ${
+              className={`group glass card-lift relative flex flex-col overflow-hidden rounded-[10px] ${
                 paragraphSpan(index, filtered.length)
               }`}
             >
@@ -106,11 +106,11 @@ export function ResearchLibrary({ papers }: { papers: ResearchPaper[] }) {
                   imgClassName="transition-transform duration-700 group-hover:scale-[1.04]"
                   fallbackLabel="Research cover"
                 />
-                <span className="absolute inset-0 bg-gradient-to-t from-[#03152F]/85 via-[#03152F]/10 to-transparent" />
-                <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-[#03152F]/65 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#9FD8F5] backdrop-blur">
+                <span className="absolute inset-0 bg-gradient-to-t from-[#1a1612]/80 via-[#1a1612]/5 to-transparent" />
+                <span className="absolute left-3 top-3 rounded-full border border-[#f4efe6]/25 bg-[#1a1612]/70 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#f4efe6]/90 backdrop-blur">
                   {paper.area}
                 </span>
-                <span className="absolute bottom-3 right-3 rounded-full border border-white/15 bg-black/40 px-2 py-0.5 text-[9px] text-white/70 backdrop-blur">
+                <span className="absolute bottom-3 right-3 rounded-full border border-[#f4efe6]/20 bg-[#1a1612]/55 px-2 py-0.5 font-mono text-[9px] text-[#f4efe6]/80 backdrop-blur">
                   {paper.displayDate}
                 </span>
               </Link>
@@ -120,10 +120,10 @@ export function ResearchLibrary({ papers }: { papers: ResearchPaper[] }) {
                   <span
                     className={`rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] ${
                       paper.status === 'Published'
-                        ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300'
+                        ? 'border-violet/40 bg-violet/10 text-violet'
                         : paper.status === 'Draft'
-                          ? 'border-amber-400/30 bg-amber-400/10 text-amber-300'
-                          : 'border-accent/25 bg-accent/10 text-accent'
+                          ? 'border-magenta/40 bg-magenta/10 text-magenta'
+                          : 'border-accent/30 bg-accent/10 text-accent'
                     }`}
                   >
                     {paper.status}

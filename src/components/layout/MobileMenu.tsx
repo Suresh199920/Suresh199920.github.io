@@ -38,52 +38,67 @@ export function MobileMenu({ open, onClose, onOpenSearch, onNavigate }: MobileMe
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[125] bg-[#020d1f]/70 backdrop-blur-sm xl:hidden"
+          className="fixed inset-0 z-[125] bg-[#14110e]/55 backdrop-blur-sm xl:hidden"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) onClose()
           }}
         >
           <motion.div
             ref={ref}
+            id="mobile-menu"
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute right-0 top-0 flex h-full w-full max-w-sm flex-col overflow-y-auto border-l border-line/25 bg-page/95 px-5 pb-8 pt-5 shadow-2xl backdrop-blur-2xl"
+            transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute right-0 top-0 flex h-full w-full max-w-[400px] flex-col overflow-y-auto border-l border-line/20 bg-page px-5 pb-8 pt-5 shadow-[-24px_0_60px_-30px_rgba(30,20,10,0.5)]"
           >
-            <div className="flex items-center justify-between">
+            <div className="relative flex items-center justify-between">
               <Logo />
               <button
                 type="button"
                 onClick={onClose}
-                className="grid h-9 w-9 place-items-center rounded-full border border-line/30 text-muted transition hover:border-accent/50 hover:text-ink"
+                className="grid h-9 w-9 place-items-center rounded-full border border-line/30 text-muted transition hover:border-line/70 hover:text-ink"
                 aria-label="Close menu"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="mt-6 flex items-center gap-2">
+            <div className="mt-6 flex items-center gap-2 border-y border-line/20 py-3">
               <button
                 type="button"
                 onClick={() => {
                   onClose()
                   window.setTimeout(onOpenSearch, 120)
                 }}
-                className="flex h-10 flex-1 items-center gap-2 rounded-full border border-line/30 bg-surface/40 px-3 text-xs text-muted transition hover:border-accent/40 hover:text-ink"
+                className="flex h-10 flex-1 items-center gap-2 text-left font-grotesk text-[10.5px] font-semibold uppercase tracking-[0.16em] text-muted transition hover:text-ink"
               >
                 <Search className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                 Search the portfolio…
               </button>
-              <ThemeToggle className="h-10 w-10" />
+              <ThemeToggle className="h-9 w-9" />
             </div>
 
-            <nav aria-label="Mobile" className="mt-7 flex flex-col gap-1.5">
-              {navigation.map((item) => {
+            <nav aria-label="Mobile" className="mt-2 flex flex-col">
+              {navigation.map((item, index) => {
                 const Icon = navIcons[item.icon]
+                const number = String(index + 1).padStart(2, '0')
+                const base =
+                  'group flex items-center gap-3 border-b border-line/15 py-3.5 transition'
+                const label = (
+                  <>
+                    <span className="w-6 font-grotesk text-[10px] font-medium tracking-[0.14em] text-muted/60 transition group-hover:text-accent">
+                      {number}
+                    </span>
+                    <Icon className="h-4 w-4 text-accent/80" aria-hidden="true" />
+                    <span className="font-display text-[21px] font-semibold tracking-[-0.015em]">
+                      {item.label}
+                    </span>
+                  </>
+                )
 
                 if (item.external) {
                   const configured = isConfiguredUrl(item.to)
@@ -94,18 +109,13 @@ export function MobileMenu({ open, onClose, onOpenSearch, onNavigate }: MobileMe
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={onNavigate}
-                      className="flex items-center gap-3 rounded-2xl border border-transparent px-3 py-3 text-sm font-medium text-muted transition hover:border-line/25 hover:bg-surface/40 hover:text-ink"
+                      className={`${base} text-muted hover:text-ink`}
                     >
-                      <span className="grid h-9 w-9 place-items-center rounded-xl border border-line/25 bg-page/40 text-accent">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      {label}
+                      <span className="ml-auto flex items-center gap-1 font-grotesk text-[9px] font-medium uppercase tracking-[0.14em] text-accent">
+                        External
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
                       </span>
-                      <span className="flex-1">
-                        {item.label}
-                        <span className="mt-0.5 block text-[10px] font-normal uppercase tracking-[0.12em] text-muted/60">
-                          Opens existing portfolio
-                        </span>
-                      </span>
-                      <ExternalLink className="h-3.5 w-3.5 text-muted/50" aria-hidden="true" />
                     </a>
                   ) : (
                     <button
@@ -118,12 +128,9 @@ export function MobileMenu({ open, onClose, onOpenSearch, onNavigate }: MobileMe
                           tone: 'warning',
                         })
                       }}
-                      className="flex items-center gap-3 rounded-2xl border border-transparent px-3 py-3 text-left text-sm font-medium text-muted transition hover:border-line/25 hover:bg-surface/40 hover:text-ink"
+                      className={`${base} text-left text-muted hover:text-ink`}
                     >
-                      <span className="grid h-9 w-9 place-items-center rounded-xl border border-line/25 bg-page/40 text-accent">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      {item.label}
+                      {label}
                     </button>
                   )
                 }
@@ -135,35 +142,39 @@ export function MobileMenu({ open, onClose, onOpenSearch, onNavigate }: MobileMe
                     end={item.to === '/'}
                     onClick={onNavigate}
                     className={({ isActive }) =>
-                      `flex items-center gap-3 rounded-2xl border px-3 py-3 text-sm font-medium transition ${
-                        isActive
-                          ? 'border-accent/30 bg-accent/10 text-ink'
-                          : 'border-transparent text-muted hover:border-line/25 hover:bg-surface/40 hover:text-ink'
-                      }`
+                      `${base} ${isActive ? 'text-ink' : 'text-muted hover:text-ink'}`
                     }
                   >
-                    <span className="grid h-9 w-9 place-items-center rounded-xl border border-line/25 bg-page/40 text-accent">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    {item.label}
-                    <ArrowUpRight className="ml-auto h-3.5 w-3.5 text-muted/40" aria-hidden="true" />
+                    {({ isActive }) => (
+                      <>
+                        {label}
+                        <ArrowUpRight
+                          className={`ml-auto h-4 w-4 transition ${
+                            isActive ? 'text-accent' : 'text-muted/35 group-hover:text-accent'
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </>
+                    )}
                   </NavLink>
                 )
               })}
             </nav>
 
             <div className="mt-auto space-y-4 pt-8">
-              <div className="rounded-2xl border border-line/20 bg-page/30 p-4">
-                <p className="text-[10px] uppercase tracking-[0.18em] text-muted/60">Contact</p>
+              <div className="rounded-[8px] border border-line/25 bg-surface/60 p-4">
+                <p className="font-grotesk text-[9px] font-semibold uppercase tracking-[0.2em] text-muted/70">
+                  Direct line
+                </p>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="mt-2 flex items-center gap-2 text-xs text-muted transition hover:text-accent"
                 >
-                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Mail className="h-3.5 w-3.5 text-accent/80" aria-hidden="true" />
                   <span className="truncate">{CONTACT_EMAIL}</span>
                 </a>
                 <p className="mt-2 flex items-center gap-2 text-xs text-muted">
-                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                  <MapPin className="h-3.5 w-3.5 text-accent/80" aria-hidden="true" />
                   {CONTACT_LOCATION}
                 </p>
               </div>
@@ -180,7 +191,7 @@ export function MobileMenu({ open, onClose, onOpenSearch, onNavigate }: MobileMe
                 <Link
                   to="/contact"
                   onClick={onNavigate}
-                  className="ml-auto text-[11px] font-semibold uppercase tracking-[0.14em] text-accent hover:underline"
+                  className="ml-auto rounded-full bg-ink px-3.5 py-2 text-[11px] font-semibold text-page shadow-[3px_3px_0_rgb(var(--accent))]"
                 >
                   Get in touch
                 </Link>

@@ -45,18 +45,18 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        'mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between',
+        'mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between',
         align === 'center' && 'sm:flex-col sm:items-center sm:text-center',
         className,
       )}
     >
       <div className={cn('max-w-2xl', align === 'center' && 'mx-auto')}>
-        {eyebrow ? <p className="eyebrow mb-2">{eyebrow}</p> : null}
-        <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-[28px]">
+        {eyebrow ? <p className="eyebrow mb-3">{eyebrow}</p> : null}
+        <h2 className="font-display text-[clamp(1.9rem,3.4vw,2.75rem)] font-semibold leading-[1.0] tracking-[-0.03em] text-ink">
           {title}
         </h2>
         {subtitle ? (
-          <p className="mt-2 text-sm leading-6 text-muted">{subtitle}</p>
+          <p className="mt-3 max-w-xl text-[13px] leading-6 text-muted">{subtitle}</p>
         ) : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}

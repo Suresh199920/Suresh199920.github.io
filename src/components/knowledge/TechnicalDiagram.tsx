@@ -11,16 +11,16 @@ const captions: Record<DiagramKind, string> = {
 
 export function TechnicalDiagram({ kind }: { kind: DiagramKind }) {
   return (
-    <figure className="my-7 overflow-hidden rounded-2xl border border-[#64B4FF]/25 bg-[#041730]">
+    <figure className="my-7 overflow-hidden rounded-[10px] border border-line/25 bg-[#1a1612] shadow-[6px_6px_0_rgb(var(--accent-2))]">
       <div className="relative">
-        <div className="absolute inset-0 blueprint opacity-25" aria-hidden="true" />
+        <div className="absolute inset-0 blueprint opacity-20" aria-hidden="true" />
         <div className="relative p-4 sm:p-6">
           {kind === 'bms-architecture' ? <BmsDiagram /> : null}
           {kind === 'chiller-plant' ? <ChillerDiagram /> : null}
           {kind === 'bacnet-network' ? <BacnetDiagram /> : null}
         </div>
       </div>
-      <figcaption className="border-t border-[#64B4FF]/15 px-4 py-2.5 text-[10px] leading-4 text-[#8fb6d8]">
+      <figcaption className="border-t border-[#f4efe6]/12 px-4 py-2.5 font-mono text-[10px] leading-4 text-[#c9bda8]">
         {captions[kind]}
       </figcaption>
     </figure>
@@ -28,13 +28,13 @@ export function TechnicalDiagram({ kind }: { kind: DiagramKind }) {
 }
 
 const palette = {
-  cyan: '#7FE9FF',
-  blue: '#00B7FF',
-  violet: '#A46BFF',
-  magenta: '#F06BC4',
-  muted: '#8FB6D8',
-  line: 'rgba(100,180,255,0.28)',
-  panel: 'rgba(10,38,70,0.72)',
+  cyan: '#f0c36a',
+  blue: '#e46a4c',
+  violet: '#a2b076',
+  magenta: '#e0ad58',
+  muted: '#b9ad9b',
+  line: 'rgba(244,239,230,0.22)',
+  panel: 'rgba(244,239,230,0.055)',
 }
 
 function Layer({
@@ -82,8 +82,8 @@ function Layer({
               width={width}
               height="20"
               rx="5"
-              fill="rgba(0,183,255,0.07)"
-              stroke="rgba(100,180,255,0.3)"
+              fill="rgba(244,239,230,0.05)"
+              stroke="rgba(244,239,230,0.2)"
             />
             <text
               x={boxX + width / 2}
@@ -177,7 +177,7 @@ function ChillerDiagram() {
       <rect x="70" y="120" width="190" height="105" rx="12" fill={palette.panel} stroke={palette.blue} strokeOpacity="0.5" />
       <text x="165" y="150" textAnchor="middle" fill={palette.cyan} fontSize="11" fontWeight="700">CHILLER</text>
       <text x="165" y="168" textAnchor="middle" fill={palette.muted} fontSize="8">Evaporator · Compressor · Condenser</text>
-      <rect x="90" y="182" width="150" height="26" rx="6" fill="rgba(0,183,255,0.08)" stroke="rgba(100,180,255,0.25)" />
+      <rect x="90" y="182" width="150" height="26" rx="6" fill="rgba(244,239,230,0.05)" stroke="rgba(244,239,230,0.2)" />
       <text x="165" y="199" textAnchor="middle" fill={palette.muted} fontSize="8">kW / tonne · approach · load %</text>
 
       <rect x="575" y="55" width="150" height="75" rx="10" fill={palette.panel} stroke={palette.violet} strokeOpacity="0.5" />
@@ -191,9 +191,9 @@ function ChillerDiagram() {
       <text x="650" y="273" textAnchor="middle" fill={palette.muted} fontSize="8">Supply air to spaces</text>
       <text x="650" y="289" textAnchor="middle" fill={palette.muted} fontSize="7.5">The plant only cools via the air side.</text>
 
-      <circle cx="355" cy="160" r="16" fill="rgba(0,183,255,0.1)" stroke={palette.blue} strokeOpacity="0.6" />
+      <circle cx="355" cy="160" r="16" fill="rgba(228,106,76,0.12)" stroke={palette.blue} strokeOpacity="0.6" />
       <text x="355" y="164" textAnchor="middle" fill={palette.cyan} fontSize="9" fontWeight="700">P1</text>
-      <circle cx="500" cy="92" r="16" fill="rgba(0,183,255,0.1)" stroke={palette.blue} strokeOpacity="0.6" />
+      <circle cx="500" cy="92" r="16" fill="rgba(228,106,76,0.12)" stroke={palette.blue} strokeOpacity="0.6" />
       <text x="500" y="96" textAnchor="middle" fill={palette.cyan} fontSize="9" fontWeight="700">P2</text>
 
       <path d="M260 160 H339" stroke={palette.blue} strokeWidth="1.5" markerEnd="url(#chl-arrow)" />
@@ -207,7 +207,7 @@ function ChillerDiagram() {
       <text x="440" y="270" fill={palette.muted} fontSize="7.5">return</text>
       <text x="250" y="86" fill={palette.muted} fontSize="7.5">condenser water</text>
 
-      <rect x="70" y="265" width="320" height="46" rx="8" fill="rgba(147,59,255,0.06)" stroke="rgba(147,59,255,0.25)" />
+      <rect x="70" y="265" width="320" height="46" rx="8" fill="rgba(162,176,118,0.08)" stroke="rgba(162,176,118,0.3)" />
       <text x="85" y="282" fill={palette.violet} fontSize="8" fontWeight="700">CHECK THE INTERFACE</text>
       <text x="85" y="296" fill={palette.muted} fontSize="7.5">delta-T · valve position vs load · minimum flow · sensor drift</text>
     </svg>
@@ -250,7 +250,7 @@ function BacnetDiagram() {
         { x: 565, label: 'DDC 04', sub: 'Meters' },
       ].map((device) => (
         <g key={device.label}>
-          <rect x={device.x} y="260" width="120" height="52" rx="8" fill="rgba(0,183,255,0.07)" stroke="rgba(100,180,255,0.3)" />
+          <rect x={device.x} y="260" width="120" height="52" rx="8" fill="rgba(244,239,230,0.05)" stroke="rgba(244,239,230,0.2)" />
           <text x={device.x + 60} y="281" textAnchor="middle" fill={palette.cyan} fontSize="9" fontWeight="700">{device.label}</text>
           <text x={device.x + 60} y="296" textAnchor="middle" fill={palette.muted} fontSize="8">{device.sub}</text>
           <line x1={device.x + 60} y1="240" x2={device.x + 60} y2="257" stroke={palette.blue} strokeWidth="1.2" />

@@ -14,22 +14,27 @@ export default {
         accent: 'rgb(var(--accent) / <alpha-value>)',
         violet: 'rgb(var(--accent-2) / <alpha-value>)',
         magenta: 'rgb(var(--accent-3) / <alpha-value>)',
+        lime: 'rgb(var(--lime) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['Inter Variable', 'Inter', 'system-ui', 'sans-serif'],
-        display: ['Manrope Variable', 'Manrope', 'Inter Variable', 'sans-serif'],
+        display: ['Fraunces Variable', 'Georgia', 'Cambria', 'serif'],
+        serif: ['Instrument Serif', 'Georgia', 'Cambria', 'serif'],
+        grotesk: ['Bricolage Grotesque Variable', 'Inter Variable', 'system-ui', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
         script: ['Caveat', 'Segoe Script', 'cursive'],
       },
       boxShadow: {
-        glass: '0 24px 70px -32px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
-        glow: '0 0 0 1px rgba(0, 183, 255, 0.25), 0 20px 60px -24px rgba(0, 183, 255, 0.45)',
+        glass:
+          '0 1px 0 rgba(28, 24, 20, 0.04), 0 26px 60px -48px rgba(60, 42, 24, 0.5)',
+        glow: '6px 6px 0 rgba(200, 69, 43, 0.35)',
       },
       backgroundImage: {
         'grid-blueprint':
-          'linear-gradient(rgba(100,180,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(100,180,255,0.08) 1px, transparent 1px)',
+          'linear-gradient(rgba(60,50,40,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(60,50,40,0.07) 1px, transparent 1px)',
       },
       backgroundSize: {
-        blueprint: '34px 34px',
+        blueprint: '56px 56px',
       },
       keyframes: {
         float: {
@@ -43,11 +48,30 @@ export default {
         shimmer: {
           '100%': { transform: 'translateX(100%)' },
         },
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+        'gradient-pan': {
+          '0%': { backgroundPosition: '0% 50%' },
+          '100%': { backgroundPosition: '100% 50%' },
+        },
+        'dash-flow': {
+          '100%': { strokeDashoffset: '-120' },
+        },
+        'spin-slow': {
+          '100%': { transform: 'rotate(360deg)' },
+        },
       },
       animation: {
         float: 'float 7s ease-in-out infinite',
         'pulse-soft': 'pulse-soft 4s ease-in-out infinite',
         shimmer: 'shimmer 1.6s infinite',
+        marquee: 'marquee 46s linear infinite',
+        'marquee-slow': 'marquee 72s linear infinite',
+        'gradient-pan': 'gradient-pan 9s ease-in-out infinite alternate',
+        'dash-flow': 'dash-flow 7s linear infinite',
+        'spin-slow': 'spin-slow 28s linear infinite',
       },
     },
   },

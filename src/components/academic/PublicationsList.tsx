@@ -3,10 +3,10 @@ import type { Publication } from '../../types'
 import { isConfiguredUrl } from '../../lib/utils'
 
 const statusStyle: Record<Publication['status'], string> = {
-  Published: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
-  'Under review': 'border-accent/25 bg-accent/10 text-accent',
-  'Manuscript in preparation': 'border-violet/30 bg-violet/10 text-violet',
-  Proposal: 'border-amber-400/30 bg-amber-400/10 text-amber-300',
+  Published: 'border-violet/40 bg-violet/10 text-violet',
+  'Under review': 'border-accent/30 bg-accent/10 text-accent',
+  'Manuscript in preparation': 'border-magenta/40 bg-magenta/10 text-magenta',
+  Proposal: 'border-line/35 bg-line/10 text-muted',
 }
 
 export function PublicationsList({ publications }: { publications: Publication[] }) {
@@ -24,7 +24,7 @@ export function PublicationsList({ publications }: { publications: Publication[]
         {publications.map((publication, index) => (
           <article
             key={publication.id}
-            className="glass card-lift group rounded-2xl p-5"
+            className="glass card-lift group rounded-[10px] p-5"
           >
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
               <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-start">

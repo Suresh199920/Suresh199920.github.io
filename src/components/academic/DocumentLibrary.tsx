@@ -177,7 +177,7 @@ function DocumentPreviewDialog({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-[110] flex items-center justify-center bg-[#020d1f]/85 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[110] flex items-center justify-center bg-[#14110e]/80 p-4 backdrop-blur-sm"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) onClose()
           }}
@@ -191,7 +191,7 @@ function DocumentPreviewDialog({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.99 }}
             transition={{ duration: 0.22 }}
-            className="glass w-full max-w-3xl overflow-hidden rounded-3xl p-4"
+            className="glass w-full max-w-3xl overflow-hidden rounded-[12px] p-4"
           >
             <div className="mb-3 flex items-start justify-between gap-4">
               <div>

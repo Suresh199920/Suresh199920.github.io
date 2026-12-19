@@ -244,7 +244,7 @@ export function DashboardPage() {
               to="/admin/security"
               className="glass group flex items-center gap-3 rounded-2xl p-4 transition hover:border-accent/40"
             >
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-emerald-400/25 bg-emerald-400/10 text-emerald-300">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-violet/35 bg-violet/10 text-violet">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               </span>
               <span className="min-w-0">
@@ -283,7 +283,7 @@ export function DashboardPage() {
                         <span
                           className={cn(
                             'mt-1 h-2 w-2 shrink-0 rounded-full',
-                            message.isRead ? 'bg-line/40' : 'bg-accent shadow-[0_0_8px_rgba(0,183,255,0.8)]',
+                            message.isRead ? 'bg-line/40' : 'bg-accent shadow-[0_0_0_3px_rgb(var(--accent)/0.18)]',
                           )}
                           aria-hidden="true"
                         />
@@ -319,9 +319,9 @@ export function DashboardPage() {
                 {checklist.map((item) => (
                   <li key={item.label} className="flex items-start gap-2.5">
                     {item.done ? (
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-violet" aria-hidden="true" />
                     ) : (
-                      <Circle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                      <Circle className="mt-0.5 h-4 w-4 shrink-0 text-magenta" aria-hidden="true" />
                     )}
                     <div>
                       <p className="text-[13px] font-medium text-ink">{item.label}</p>

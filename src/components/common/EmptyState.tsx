@@ -13,7 +13,7 @@ export function EmptyState({ icon: Icon, title, description, action, className }
   return (
     <div
       className={cn(
-        'glass flex flex-col items-center justify-center rounded-3xl px-6 py-14 text-center',
+        'glass flex flex-col items-center justify-center rounded-[10px] px-6 py-14 text-center',
         className,
       )}
     >

@@ -99,7 +99,7 @@ export function ResetPasswordPage() {
           <Logo subtitle="Content Studio" />
         </div>
 
-        <div className="glass rounded-3xl p-6 sm:p-8">
+        <div className="glass rounded-[12px] p-6 sm:p-8">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             Account recovery
@@ -128,7 +128,7 @@ export function ResetPasswordPage() {
           ) : done ? (
             <>
               <p className="mt-2 flex items-start gap-2 text-sm leading-6 text-muted">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-violet" aria-hidden="true" />
                 Password updated. Sign in again with the new password; you will still be
                 asked for the email code and authenticator.
               </p>
@@ -140,7 +140,7 @@ export function ResetPasswordPage() {
           ) : !hasSession ? (
             <>
               <p className="mt-2 flex items-start gap-2 text-sm leading-6 text-muted">
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-magenta" aria-hidden="true" />
                 This page needs the reset link from your email. Request a new one from the
                 sign-in screen; the link expires and can only be used once.
               </p>

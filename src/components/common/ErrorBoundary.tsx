@@ -25,8 +25,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     if (this.state.hasError) {
       return (
         <div className="flex min-h-[70vh] items-center justify-center px-6 py-20">
-          <div className="glass max-w-md rounded-3xl p-8 text-center">
-            <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl border border-amber-400/30 bg-amber-400/10 text-amber-400">
+          <div className="glass max-w-md rounded-[10px] p-8 text-center">
+            <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl border border-magenta/40 bg-magenta/10 text-magenta">
               <AlertTriangle className="h-5 w-5" aria-hidden="true" />
             </span>
             <h1 className="mt-5 font-display text-xl font-bold text-ink">

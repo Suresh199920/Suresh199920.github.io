@@ -85,7 +85,7 @@ export function AdminEmpty({
   action?: ReactNode
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-line/30 bg-surface/20 px-6 py-14 text-center">
+    <div className="flex flex-col items-center justify-center rounded-[12px] border border-dashed border-line/30 bg-surface/20 px-6 py-14 text-center">
       {icon ? (
         <div className="mb-4 grid h-12 w-12 place-items-center rounded-2xl border border-line/25 bg-accent/10 text-accent">
           {icon}
@@ -107,9 +107,9 @@ export function AdminBadge({
 }) {
   const tones = {
     neutral: 'border-line/30 bg-surface/60 text-muted',
-    success: 'border-emerald-400/35 bg-emerald-400/10 text-emerald-300',
-    warning: 'border-amber-400/35 bg-amber-400/10 text-amber-300',
-    danger: 'border-red-400/35 bg-red-400/10 text-red-300',
+    success: 'border-violet/40 bg-violet/10 text-violet',
+    warning: 'border-magenta/40 bg-magenta/10 text-magenta',
+    danger: 'border-accent/40 bg-accent/10 text-accent',
     info: 'border-accent/35 bg-accent/10 text-accent',
   } as const
 
@@ -211,7 +211,7 @@ export function ConfirmDialog({
             type="button"
             aria-label="Close dialog"
             onClick={busy ? undefined : onCancel}
-            className="absolute inset-0 bg-[#02101f]/75 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#14110e]/75 backdrop-blur-sm"
           />
           <motion.div
             role="dialog"
@@ -221,14 +221,14 @@ export function ConfirmDialog({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="glass relative w-full max-w-md rounded-3xl p-6"
+            className="glass relative w-full max-w-md rounded-[12px] p-6"
           >
             <div className="flex items-start gap-3">
               <span
                 className={cn(
                   'grid h-10 w-10 shrink-0 place-items-center rounded-2xl border',
                   tone === 'danger'
-                    ? 'border-red-400/30 bg-red-400/10 text-red-300'
+                    ? 'border-accent/30 bg-accent/10 text-accent'
                     : 'border-accent/30 bg-accent/10 text-accent',
                 )}
               >
@@ -256,7 +256,7 @@ export function ConfirmDialog({
                 disabled={busy}
                 className={cn(
                   buttonStyles('primary', 'sm'),
-                  tone === 'danger' && '!bg-red-500 !text-white',
+                  tone === 'danger' && '!bg-accent !text-[#f4efe6]',
                 )}
               >
                 {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : null}
@@ -312,7 +312,7 @@ export function EditorDrawer({
             type="button"
             aria-label="Close editor"
             onClick={onClose}
-            className="absolute inset-0 bg-[#02101f]/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#14110e]/70 backdrop-blur-sm"
           />
           <motion.aside
             role="dialog"
@@ -369,13 +369,13 @@ export function AdminNotice({
 }) {
   const styles = {
     info: 'border-accent/25 bg-accent/5 text-accent',
-    success: 'border-emerald-400/25 bg-emerald-400/5 text-emerald-300',
-    warning: 'border-amber-400/25 bg-amber-400/5 text-amber-300',
+    success: 'border-violet/35 bg-violet/10 text-violet',
+    warning: 'border-magenta/35 bg-magenta/10 text-magenta',
   } as const
   const Icon = tone === 'success' ? CheckCircle2 : AlertTriangle
 
   return (
-    <div className={cn('rounded-2xl border p-4', styles[tone])}>
+    <div className={cn('rounded-[10px] border p-4', styles[tone])}>
       <div className="flex items-start gap-2.5">
         <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
         <div>

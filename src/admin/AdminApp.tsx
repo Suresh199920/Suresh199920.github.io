@@ -78,7 +78,7 @@ function AdminSplash() {
 
 function CodeBlock({ children }: { children: string }) {
   return (
-    <pre className="mt-2 overflow-x-auto rounded-xl border border-line/25 bg-[#02101f] px-3 py-2.5 text-[11.5px] leading-5 text-[#b9e7ff]">
+    <pre className="mt-2 overflow-x-auto rounded-xl border border-line/25 bg-[#1a1612] px-3 py-2.5 text-[11.5px] leading-5 text-[#f4efe6]">
       <code>{children}</code>
     </pre>
   )
@@ -118,7 +118,7 @@ function AuthFrame({
           <Logo subtitle="Content Studio" />
         </div>
 
-        <div className="glass rounded-3xl p-6 sm:p-8">
+        <div className="glass rounded-[12px] p-6 sm:p-8">
           <ol className="mb-6 flex items-center gap-1.5" aria-label="Sign-in steps">
             {STEPS.map((item) => {
               const Icon = item.icon
@@ -129,7 +129,7 @@ function AuthFrame({
                   <span
                     className={cn(
                       'grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[10px] font-bold',
-                      done && 'border-emerald-400/40 bg-emerald-400/10 text-emerald-300',
+                      done && 'border-violet/40 bg-violet/10 text-violet',
                       active && 'border-accent/50 bg-accent/15 text-accent',
                       !done && !active && 'border-line/30 bg-surface/30 text-muted/50',
                     )}
@@ -153,7 +153,7 @@ function AuthFrame({
                     <span
                       className={cn(
                         'ml-auto hidden h-px flex-1 sm:block',
-                        done ? 'bg-emerald-400/30' : 'bg-line/20',
+                        done ? 'bg-violet/35' : 'bg-line/20',
                       )}
                       aria-hidden="true"
                     />
@@ -541,7 +541,7 @@ function EmailOtpPage() {
 
         <AuthError message={error ?? accessError} />
         {notice ? (
-          <p className="rounded-xl border border-emerald-400/25 bg-emerald-400/5 px-3 py-2 text-xs leading-5 text-muted">
+          <p className="rounded-xl border border-violet/30 bg-violet/10 px-3 py-2 text-xs leading-5 text-muted">
             {notice}
           </p>
         ) : null}
@@ -660,13 +660,13 @@ function TotpEnrollPage() {
         </div>
       ) : enrollment ? (
         <div className="space-y-4">
-          <div className="flex flex-col items-center gap-3 rounded-2xl border border-line/25 bg-white p-4">
+          <div className="flex flex-col items-center gap-3 rounded-[10px] border border-line/25 bg-white p-4">
             <img
               src={enrollment.qrCode}
               alt="Authenticator enrollment QR code"
               className="h-44 w-44"
             />
-            <p className="text-center text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#0b3a63]">
+            <p className="text-center text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#1a1612]">
               Scan with your authenticator app
             </p>
           </div>
@@ -686,7 +686,7 @@ function TotpEnrollPage() {
                 aria-label="Copy authenticator secret"
               >
                 {copied ? (
-                  <Check className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5 text-violet" aria-hidden="true" />
                 ) : (
                   <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
@@ -911,8 +911,8 @@ function AdminSetupPage() {
       <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
         <Logo subtitle="Content Studio" />
 
-        <div className="glass mt-8 rounded-3xl p-5 sm:p-8">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-amber-300">
+        <div className="glass mt-8 rounded-[12px] p-5 sm:p-8">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-magenta/40 bg-magenta/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-magenta">
             <Database className="h-3.5 w-3.5" aria-hidden="true" />
             Setup required
           </span>
@@ -1041,8 +1041,8 @@ function StatusRow({ label, configured }: { label: string; configured: boolean }
       <span
         className={
           configured
-            ? 'inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-emerald-300'
-            : 'inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-amber-300'
+            ? 'inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-violet'
+            : 'inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-magenta'
         }
       >
         {configured ? (
@@ -1095,8 +1095,8 @@ function AdminUnauthorizedPage({ message }: { message: string | null }) {
 
   return (
     <div className="grid min-h-screen place-items-center bg-page px-4 py-10 text-ink">
-      <div className="glass w-full max-w-lg rounded-3xl p-6 sm:p-8">
-        <span className="grid h-11 w-11 place-items-center rounded-2xl border border-amber-400/35 bg-amber-400/10 text-amber-300">
+      <div className="glass w-full max-w-lg rounded-[12px] p-6 sm:p-8">
+        <span className="grid h-11 w-11 place-items-center rounded-2xl border border-magenta/40 bg-magenta/10 text-magenta">
           <AlertTriangle className="h-5 w-5" aria-hidden="true" />
         </span>
         <h1 className="mt-4 font-display text-2xl font-bold">Administrator access required</h1>

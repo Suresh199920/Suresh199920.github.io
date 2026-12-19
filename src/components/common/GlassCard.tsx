@@ -13,11 +13,16 @@ const glowClass: Record<Glow, string> = {
 interface GlassCardProps {
   children: ReactNode
   className?: string
+  /** Legacy accent names map to terracotta / olive / ochre top rules. */
   glow?: Glow
   hover?: boolean
   as?: 'div' | 'section' | 'article' | 'li'
 }
 
+/**
+ * A sheet of paper stock: flat cream surface, ink hairline, soft print shadow
+ * and an optional coloured rule across the top edge.
+ */
 export function GlassCard({
   children,
   className,
@@ -27,8 +32,9 @@ export function GlassCard({
 }: GlassCardProps) {
   return (
     <Tag
+      data-spotlight=""
       className={cn(
-        'glass relative overflow-hidden rounded-3xl',
+        'glass relative overflow-hidden rounded-[10px]',
         glowClass[glow],
         hover && 'card-lift',
         className,

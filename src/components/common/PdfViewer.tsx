@@ -20,7 +20,7 @@ export function PdfViewer({ url, title, description, unavailableNote }: PdfViewe
       <div className="relative overflow-hidden rounded-2xl border border-line/25 bg-page/40 p-6">
         <div className="pointer-events-none absolute inset-0 blueprint opacity-30" aria-hidden="true" />
         <div className="relative">
-          <span className="grid h-11 w-11 place-items-center rounded-xl border border-amber-400/30 bg-amber-400/10 text-amber-400">
+          <span className="grid h-11 w-11 place-items-center rounded-xl border border-magenta/35 bg-magenta/10 text-magenta">
             <FileWarning className="h-5 w-5" aria-hidden="true" />
           </span>
           <h3 className="mt-4 font-display text-base font-semibold text-ink">

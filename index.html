@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="dark" class="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#03152F" />
+    <meta name="theme-color" content="#F4EFE6" />
 
     <title>Eng. Sureshkumar — Building Services Specialist</title>
     <meta
@@ -26,12 +26,12 @@
       ;(function () {
         try {
           var stored = localStorage.getItem('sk-portfolio-theme')
-          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark'
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'light'
           document.documentElement.dataset.theme = theme
           document.documentElement.classList.toggle('dark', theme === 'dark')
           document.documentElement.style.colorScheme = theme
         } catch (error) {
-          document.documentElement.dataset.theme = 'dark'
+          document.documentElement.dataset.theme = 'light'
         }
       })()
     </script>

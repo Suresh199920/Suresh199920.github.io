@@ -113,7 +113,7 @@ export function KnowledgeLibrary({ articles }: { articles: KnowledgeArticle[] })
           </div>
         </GlassCard>
 
-        <div className="mt-3 rounded-2xl border border-line/20 bg-surface/25 p-4">
+        <div className="mt-3 rounded-[10px] border border-line/20 bg-surface/40 p-4">
           <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink">
             <Sparkles className="h-3 w-3 text-violet" aria-hidden="true" />
             Library notes
@@ -200,19 +200,19 @@ export function KnowledgeLibrary({ articles }: { articles: KnowledgeArticle[] })
             {featured ? (
               <Link
                 to={`/knowledge-hub/${featured.slug}`}
-                className="group mb-4 block overflow-hidden rounded-3xl border border-line/25 bg-surface/30 transition hover:border-accent/45"
+                className="group card-lift mb-4 block overflow-hidden rounded-[12px] border border-line/25 bg-surface/40 transition hover:border-accent/45"
               >
                 <div className="grid md:grid-cols-[1.05fr_1fr]">
-                  <div className="relative min-h-[210px] overflow-hidden">
+                  <div className="relative min-h-[210px] overflow-hidden bg-[#1a1612]">
                     <SmartImage
                       src={featured.cover}
                       alt=""
                       className="absolute inset-0 h-full w-full"
-                      imgClassName="transition-transform duration-700 group-hover:scale-[1.04]"
+                      imgClassName="transition-transform duration-700 group-hover:scale-[1.04] [filter:saturate(0.9)_contrast(1.03)]"
                       eager
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#03152F]/70 via-transparent to-transparent md:bg-gradient-to-r" />
-                    <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-[#03152F]/70 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-accent backdrop-blur">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1a1612]/75 via-transparent to-transparent md:bg-gradient-to-r" />
+                    <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-[#f4efe6]/25 bg-[#1a1612]/75 px-2.5 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#f0c36a] backdrop-blur">
                       <BookOpen className="h-3 w-3" aria-hidden="true" />
                       Featured
                     </span>
@@ -245,24 +245,24 @@ export function KnowledgeLibrary({ articles }: { articles: KnowledgeArticle[] })
               {gridArticles.map((article) => (
                 <article
                   key={article.slug}
-                  className="group glass card-lift flex flex-col overflow-hidden rounded-3xl"
+                  className="group glass card-lift flex flex-col overflow-hidden rounded-[10px]"
                 >
                   <Link
                     to={`/knowledge-hub/${article.slug}`}
-                    className="relative block aspect-[16/9] overflow-hidden border-b border-line/15"
+                    className="relative block aspect-[16/9] overflow-hidden border-b border-line/15 bg-[#1a1612]"
                     aria-label={`Read ${article.title}`}
                   >
                     <SmartImage
                       src={article.cover}
                       alt=""
                       className="h-full w-full"
-                      imgClassName="transition-transform duration-700 group-hover:scale-[1.04]"
+                      imgClassName="transition-transform duration-700 group-hover:scale-[1.04] [filter:saturate(0.9)_contrast(1.03)]"
                     />
-                    <span className="absolute inset-0 bg-gradient-to-t from-[#03152F]/70 via-transparent to-transparent" />
-                    <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-[#03152F]/65 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.1em] text-white/75 backdrop-blur">
+                    <span className="absolute inset-0 bg-gradient-to-t from-[#1a1612]/75 via-transparent to-transparent" />
+                    <span className="absolute left-3 top-3 rounded-full border border-[#f4efe6]/25 bg-[#1a1612]/70 px-2 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.1em] text-[#f4efe6]/85 backdrop-blur">
                       {article.category}
                     </span>
-                    <span className="absolute bottom-3 right-3 rounded-full border border-white/15 bg-black/35 px-2 py-0.5 text-[8px] uppercase tracking-[0.1em] text-white/60 backdrop-blur">
+                    <span className="absolute bottom-3 right-3 rounded-full border border-[#f4efe6]/20 bg-[#1a1612]/60 px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-[#f4efe6]/70 backdrop-blur">
                       {article.level}
                     </span>
                   </Link>
@@ -277,7 +277,7 @@ export function KnowledgeLibrary({ articles }: { articles: KnowledgeArticle[] })
                       <span>{article.displayDate}</span>
                     </div>
 
-                    <h3 className="mt-2 font-display text-[15px] font-bold leading-6 text-ink transition group-hover:text-accent">
+                    <h3 className="mt-2 font-display text-[16px] font-semibold leading-6 tracking-[-0.01em] text-ink transition group-hover:text-accent">
                       <Link to={`/knowledge-hub/${article.slug}`}>{article.title}</Link>
                     </h3>
                     <p className="mt-2 line-clamp-3 text-[11px] leading-5 text-muted">
@@ -286,7 +286,7 @@ export function KnowledgeLibrary({ articles }: { articles: KnowledgeArticle[] })
 
                     <div className="mt-3 flex flex-wrap gap-1">
                       {article.tags.slice(0, 3).map((tag) => (
-                        <span key={tag} className="rounded border border-line/20 px-1.5 py-0.5 text-[8px] uppercase tracking-[0.08em] text-muted/70">
+                        <span key={tag} className="rounded-[4px] border border-line/25 bg-page/40 px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.08em] text-muted/70">
                           {tag}
                         </span>
                       ))}

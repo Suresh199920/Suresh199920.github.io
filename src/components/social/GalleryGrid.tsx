@@ -66,7 +66,7 @@ export function GalleryGrid({ images, showFilters = true, limit }: GalleryGridPr
                 }`}
               >
                 {category}
-                <span className="ml-1.5 text-[9px] opacity-60">{count}</span>
+                <span className="ml-1.5 font-mono text-[9px] opacity-60">{count}</span>
               </button>
             )
           })}
@@ -95,7 +95,7 @@ export function GalleryGrid({ images, showFilters = true, limit }: GalleryGridPr
               key={image.id}
               type="button"
               onClick={() => setLightboxIndex(index)}
-              className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-line/20 text-left"
+              className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-[8px] border border-line/25 bg-[#1a1612] text-left shadow-[3px_3px_0_rgba(var(--line)/0.5)] transition duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_rgb(var(--accent-3))]"
               aria-label={`View larger: ${image.caption}`}
             >
               <SmartImage
@@ -112,16 +112,16 @@ export function GalleryGrid({ images, showFilters = true, limit }: GalleryGridPr
                 }
                 imgClassName="transition-transform duration-700 group-hover:scale-[1.05]"
               />
-              <span className="absolute inset-0 bg-gradient-to-t from-[#021126]/90 via-[#021126]/5 to-transparent opacity-75 transition group-hover:opacity-95" />
+              <span className="absolute inset-0 bg-gradient-to-t from-[#1a1612]/90 via-[#1a1612]/10 to-transparent opacity-80 transition group-hover:opacity-95" />
               <Maximize2
-                className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-white/0 transition group-hover:text-white/80"
+                className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-[#f4efe6]/0 transition group-hover:text-[#f4efe6]/85"
                 aria-hidden="true"
               />
               <span className="absolute inset-x-3 bottom-2.5">
-                <span className="line-clamp-2 block text-[11px] font-medium leading-4 text-white/90">
+                <span className="line-clamp-2 block text-[11px] font-medium leading-4 text-[#f4efe6]/95">
                   {image.caption}
                 </span>
-                <span className="mt-0.5 block text-[8px] uppercase tracking-[0.14em] text-white/45">
+                <span className="mt-0.5 block font-mono text-[8px] uppercase tracking-[0.14em] text-[#f4efe6]/55">
                   {image.category}
                 </span>
               </span>

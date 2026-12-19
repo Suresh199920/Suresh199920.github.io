@@ -3,10 +3,13 @@ import { Header } from './Header'
 import { Footer } from './Footer'
 import { SkipLink } from '../common/SkipLink'
 import { ScrollToTop } from '../common/ScrollToTop'
+import { ScrollProgress } from '../common/ScrollProgress'
+import { usePointerSpotlight } from '../../hooks/usePointerSpotlight'
 
 export function Layout() {
   const [params] = useSearchParams()
   const embed = params.get('embed') === '1'
+  usePointerSpotlight()
 
   /**
    * `?embed=1` is used by the homepage preview iframes. It renders the page
@@ -28,8 +31,9 @@ export function Layout() {
     <div className="flex min-h-screen flex-col">
       <SkipLink />
       <ScrollToTop />
+      <ScrollProgress />
       <Header />
-      <main id="main-content" className="flex-1 pt-[75px]">
+      <main id="main-content" className="flex-1 pt-[82px]">
         <Outlet />
       </main>
       <Footer />

@@ -11,11 +11,11 @@ export function BlogList({ posts, limit }: { posts: BlogPost[]; limit?: number }
       {visible.map((post) => (
         <article
           key={post.slug}
-          className="group glass card-lift flex flex-col overflow-hidden rounded-3xl"
+          className="group glass card-lift flex flex-col overflow-hidden rounded-[10px]"
         >
           <Link
             to={`/social/blog/${post.slug}`}
-            className="relative block aspect-[16/9] overflow-hidden border-b border-line/15"
+            className="relative block aspect-[16/9] overflow-hidden border-b border-line/15 bg-[#1a1612]"
             aria-label={`Read ${post.title}`}
           >
             <SmartImage
@@ -24,14 +24,14 @@ export function BlogList({ posts, limit }: { posts: BlogPost[]; limit?: number }
               className="h-full w-full"
               imgClassName="transition-transform duration-700 group-hover:scale-[1.04]"
             />
-            <span className="absolute inset-0 bg-gradient-to-t from-[#03152F]/80 via-transparent to-transparent" />
-            <span className="absolute left-3 top-3 rounded-full border border-magenta/30 bg-[#03152F]/65 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-magenta backdrop-blur">
+            <span className="absolute inset-0 bg-gradient-to-t from-[#1a1612]/80 via-transparent to-transparent" />
+            <span className="absolute left-3 top-3 rounded-full border border-[#f4efe6]/25 bg-[#1a1612]/70 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-[#f0c36a] backdrop-blur">
               {post.category}
             </span>
           </Link>
 
           <div className="flex flex-1 flex-col p-5">
-            <div className="flex items-center gap-2 text-[10px] text-muted/65">
+            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-muted/65">
               <span>{post.displayDate}</span>
               <span className="h-0.5 w-0.5 rounded-full bg-muted/50" />
               <span className="inline-flex items-center gap-1">
@@ -40,12 +40,10 @@ export function BlogList({ posts, limit }: { posts: BlogPost[]; limit?: number }
               </span>
             </div>
 
-            <h3 className="mt-2 font-display text-[15px] font-bold leading-6 text-ink transition group-hover:text-magenta">
+            <h3 className="mt-2 font-display text-[15px] font-semibold leading-6 tracking-[-0.01em] text-ink transition group-hover:text-magenta">
               <Link to={`/social/blog/${post.slug}`}>{post.title}</Link>
             </h3>
-            <p className="mt-2 line-clamp-3 text-[12px] leading-6 text-muted">
-              {post.excerpt}
-            </p>
+            <p className="mt-2 line-clamp-3 text-[12px] leading-6 text-muted">{post.excerpt}</p>
 
             <Link
               to={`/social/blog/${post.slug}`}

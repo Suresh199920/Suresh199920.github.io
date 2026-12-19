@@ -482,7 +482,7 @@ function MediaField({
       ) : null}
 
       {!isSupabaseConfigured ? (
-        <p className="text-[11px] leading-5 text-amber-300/90">
+        <p className="text-[11px] leading-5 text-magenta">
           Uploads need Supabase Storage. Paste a public URL or an existing{' '}
           <code className="rounded bg-surface/60 px-1">/assets/</code> path meanwhile.
         </p>

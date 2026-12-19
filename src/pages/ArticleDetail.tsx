@@ -110,7 +110,7 @@ export function ArticleDetail() {
       </PageHeader>
 
       <div className="shell py-8 sm:py-10">
-        <div className="overflow-hidden rounded-3xl border border-line/25">
+        <div className="overflow-hidden rounded-[12px] border border-line/25 bg-[#1a1612]">
           <SmartImage
             src={article.cover}
             alt=""
@@ -151,7 +151,7 @@ export function ArticleDetail() {
               })}
             </div>
 
-            <div className="mt-8 rounded-2xl border border-line/25 bg-surface/25 p-5">
+            <div className="mt-8 rounded-[10px] border border-line/25 bg-surface/40 p-5">
               <h2 className="flex items-center gap-2 font-display text-sm font-semibold text-ink">
                 <BookOpen className="h-4 w-4 text-accent" aria-hidden="true" />
                 References
@@ -250,7 +250,7 @@ export function ArticleDetail() {
               </Link>
             </GlassCard>
 
-            <div className="rounded-2xl border border-line/20 bg-surface/25 p-4">
+            <div className="rounded-[10px] border border-line/20 bg-surface/40 p-4">
               <p className="flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-muted/65">
                 <Share2 className="h-3 w-3" aria-hidden="true" />
                 Useful?
@@ -288,7 +288,7 @@ export function ArticleDetail() {
                   key={item.slug}
                   to={`/knowledge-hub/${item.slug}`}
                   className={cn(
-                    'group glass flex gap-3 rounded-2xl p-3 transition hover:border-accent/40',
+                    'group glass flex gap-3 rounded-[10px] p-3 transition hover:border-accent/40',
                   )}
                 >
                   <SmartImage

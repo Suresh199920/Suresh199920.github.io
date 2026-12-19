@@ -23,7 +23,7 @@ function navClass({ isActive }: { isActive: boolean }) {
   return cn(
     'flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium transition-colors duration-200',
     isActive
-      ? 'bg-accent/10 text-ink shadow-[inset_0_0_0_1px_rgba(0,183,255,0.22)]'
+      ? 'bg-accent/10 text-ink shadow-[inset_0_0_0_1px_rgb(var(--accent)/0.3)]'
       : 'text-muted hover:bg-surface/50 hover:text-ink',
   )
 }
@@ -119,8 +119,8 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             </div>
           </>
         ) : (
-          <div className="rounded-xl border border-amber-400/25 bg-amber-400/5 px-3 py-2.5">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-300">
+          <div className="rounded-xl border border-magenta/35 bg-magenta/10 px-3 py-2.5">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-magenta">
               Browser-local preview
             </p>
             <p className="mt-1 text-[11px] leading-5 text-muted">
@@ -133,7 +133,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
       <div className="border-t border-line/20 p-3">
         <div className="rounded-xl border border-line/20 bg-surface/30 px-3 py-2.5">
-          <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-300">
+          <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-violet">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             {isLocalAdminMode ? 'Local administrator' : 'Administrator'}
           </div>
@@ -153,7 +153,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           <button
             type="button"
             onClick={() => void signOut()}
-            className="inline-flex items-center justify-center gap-1 rounded-lg border border-line/25 px-2 py-2 text-[11px] font-medium text-muted transition hover:border-red-400/40 hover:text-red-300"
+            className="inline-flex items-center justify-center gap-1 rounded-lg border border-line/25 px-2 py-2 text-[11px] font-medium text-muted transition hover:border-accent/40 hover:text-accent"
           >
             <LogOut className="h-3 w-3" aria-hidden="true" />
             Sign out
@@ -210,7 +210,7 @@ export function AdminShell() {
         <div className="fixed inset-0 z-[90] lg:hidden">
           <button
             type="button"
-            className="absolute inset-0 bg-[#02101f]/75 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#14110e]/75 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
             aria-label="Close admin menu"
           />

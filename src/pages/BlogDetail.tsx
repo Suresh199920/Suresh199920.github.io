@@ -86,7 +86,7 @@ export function BlogDetail() {
       </PageHeader>
 
       <div className="shell py-8 sm:py-10">
-        <div className="overflow-hidden rounded-3xl border border-line/25">
+        <div className="overflow-hidden rounded-[12px] border border-line/25 bg-[#1a1612]">
           <SmartImage
             src={post.cover}
             alt=""
@@ -170,7 +170,7 @@ export function BlogDetail() {
               </Link>
             </GlassCard>
 
-            <div className="rounded-2xl border border-line/20 bg-surface/25 p-4">
+            <div className="rounded-[10px] border border-line/20 bg-surface/40 p-4">
               <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-muted/65">
                 More writing
               </p>
@@ -198,7 +198,7 @@ export function BlogDetail() {
                 <Link
                   key={item.slug}
                   to={`/social/blog/${item.slug}`}
-                  className="group glass flex gap-3 rounded-2xl p-3 transition hover:border-magenta/40"
+                  className="group glass flex gap-3 rounded-[10px] p-3 transition hover:border-magenta/40"
                 >
                   <SmartImage
                     src={item.cover}

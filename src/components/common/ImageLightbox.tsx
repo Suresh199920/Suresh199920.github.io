@@ -64,7 +64,7 @@ export function ImageLightbox({ images, index, onClose }: ImageLightboxProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[110] flex flex-col bg-[#020d1f]/94 backdrop-blur-xl"
+          className="fixed inset-0 z-[110] flex flex-col bg-[#14110e]/95 backdrop-blur-xl"
           role="dialog"
           aria-modal="true"
           aria-label={`Image viewer: ${image.alt}`}
@@ -72,8 +72,8 @@ export function ImageLightbox({ images, index, onClose }: ImageLightboxProps) {
           tabIndex={-1}
         >
           <div className="flex items-center justify-between gap-4 px-4 py-4 sm:px-6">
-            <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-white/60">
-              <ZoomIn className="h-4 w-4 text-accent" aria-hidden="true" />
+            <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#f4efe6]/60">
+              <ZoomIn className="h-4 w-4 text-[#e98d72]" aria-hidden="true" />
               <span>
                 {String(current + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
               </span>
@@ -81,7 +81,7 @@ export function ImageLightbox({ images, index, onClose }: ImageLightboxProps) {
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition hover:border-accent/60 hover:text-white"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#f4efe6]/20 bg-[#f4efe6]/5 text-[#f4efe6]/80 transition hover:border-[#e98d72] hover:text-[#f4efe6]"
               aria-label="Close image viewer"
             >
               <X className="h-5 w-5" aria-hidden="true" />
@@ -93,7 +93,7 @@ export function ImageLightbox({ images, index, onClose }: ImageLightboxProps) {
               <button
                 type="button"
                 onClick={() => go(-1)}
-                className="absolute left-2 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition hover:border-accent/60 hover:text-white sm:left-5"
+                className="absolute left-2 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#f4efe6]/20 bg-[#f4efe6]/5 text-[#f4efe6]/80 transition hover:border-[#e98d72] hover:text-[#f4efe6] sm:left-5"
                 aria-label="Previous image"
               >
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -114,7 +114,7 @@ export function ImageLightbox({ images, index, onClose }: ImageLightboxProps) {
                   alt={image.alt}
                   eager
                   fit="contain"
-                  className="flex h-full w-full items-center justify-center rounded-2xl border border-white/10 bg-black/30 shadow-2xl"
+                  className="flex h-full w-full items-center justify-center rounded-2xl border border-[#f4efe6]/10 bg-[#0f0c0a]/50 shadow-2xl"
                 />
               </motion.div>
             </AnimatePresence>
@@ -123,7 +123,7 @@ export function ImageLightbox({ images, index, onClose }: ImageLightboxProps) {
               <button
                 type="button"
                 onClick={() => go(1)}
-                className="absolute right-2 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition hover:border-accent/60 hover:text-white sm:right-5"
+                className="absolute right-2 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#f4efe6]/20 bg-[#f4efe6]/5 text-[#f4efe6]/80 transition hover:border-[#e98d72] hover:text-[#f4efe6] sm:right-5"
                 aria-label="Next image"
               >
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
@@ -133,14 +133,14 @@ export function ImageLightbox({ images, index, onClose }: ImageLightboxProps) {
 
           <div className="px-4 pb-6 pt-3 text-center sm:px-8">
             {image.caption ? (
-              <p className="font-display text-sm font-medium text-white">{image.caption}</p>
+              <p className="font-display text-sm font-medium text-[#f4efe6]">{image.caption}</p>
             ) : null}
             {image.meta ? (
-              <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-white/45">
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#f4efe6]/45">
                 {image.meta}
               </p>
             ) : null}
-            <p className="mt-3 text-[10px] uppercase tracking-[0.18em] text-white/30">
+            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#f4efe6]/30">
               Use ← → to browse · Esc to close
             </p>
           </div>

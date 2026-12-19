@@ -166,7 +166,7 @@ export function Academic() {
                 </ul>
               </GlassCard>
 
-              <div className="rounded-2xl border border-line/25 bg-surface/25 p-4">
+              <div className="rounded-[10px] border border-line/25 bg-surface/40 p-4">
                 <p className="flex items-center gap-2 text-[11px] font-semibold text-ink">
                   <Sparkles className="h-3.5 w-3.5 text-violet" aria-hidden="true" />
                   Working notes, shared openly

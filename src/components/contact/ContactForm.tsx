@@ -100,7 +100,7 @@ export function ContactForm() {
   }
 
   return (
-    <div className="glass rounded-3xl p-5 sm:p-6">
+    <div className="glass rounded-[10px] p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="eyebrow mb-2">Send a message</p>
@@ -258,12 +258,12 @@ export function ContactForm() {
 
       <div aria-live="polite" aria-atomic="true">
         {status.state === 'success' ? (
-          <div className="mt-4 rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.07] p-4">
-            <p className="flex items-center gap-2 text-[12px] font-semibold text-emerald-300">
+          <div className="mt-4 rounded-[10px] border border-violet/40 bg-violet/10 p-4">
+            <p className="flex items-center gap-2 text-[12px] font-semibold text-violet">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               {status.mode === 'supabase' ? 'Message sent' : 'Message prepared'}
             </p>
-            <p className="mt-1.5 text-[11px] leading-5 text-emerald-100/70">
+            <p className="mt-1.5 text-[11px] leading-5 text-muted">
               {status.message}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -284,12 +284,12 @@ export function ContactForm() {
         ) : null}
 
         {status.state === 'error' ? (
-          <div className="mt-4 rounded-2xl border border-red-400/25 bg-red-400/[0.07] p-4">
-            <p className="flex items-center gap-2 text-[12px] font-semibold text-red-300">
+          <div className="mt-4 rounded-[10px] border border-accent/40 bg-accent/10 p-4">
+            <p className="flex items-center gap-2 text-[12px] font-semibold text-accent">
               <AlertTriangle className="h-4 w-4" aria-hidden="true" />
               Message not delivered
             </p>
-            <p className="mt-1.5 text-[11px] leading-5 text-red-100/70">{status.message}</p>
+            <p className="mt-1.5 text-[11px] leading-5 text-muted">{status.message}</p>
             {status.mailtoUrl ? (
               <a href={status.mailtoUrl} className={buttonStyles('ghost', 'sm', 'mt-3')}>
                 Email directly instead

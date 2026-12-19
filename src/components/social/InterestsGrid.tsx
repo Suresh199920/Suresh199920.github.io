@@ -26,7 +26,7 @@ export function InterestsGrid() {
         return (
           <div
             key={interest.title}
-            className="group glass rounded-2xl p-4 transition hover:border-magenta/40"
+            className="group glass rounded-[10px] p-4 transition hover:border-magenta/40 hover:shadow-[4px_4px_0_rgb(var(--accent-3))]"
           >
             <div className="flex items-center justify-between">
               <span className="grid h-9 w-9 place-items-center rounded-xl border border-line/25 bg-page/40 text-magenta transition group-hover:border-magenta/40">

@@ -120,9 +120,9 @@ function StatusTile({
 }) {
   const dot = {
     neutral: 'bg-muted/60',
-    success: 'bg-emerald-400',
-    warning: 'bg-amber-400',
-    danger: 'bg-red-400',
+    success: 'bg-violet',
+    warning: 'bg-magenta',
+    danger: 'bg-accent',
   }[tone]
 
   return (
@@ -875,14 +875,14 @@ export function SecurityPage() {
       {/* Recovery codes — shown once */}
       {codesOpen ? (
         <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-[#02101f]/80 backdrop-blur-sm" aria-hidden="true" />
+          <div className="absolute inset-0 bg-[#14110e]/80 backdrop-blur-sm" aria-hidden="true" />
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="recovery-codes-title"
-            className="glass relative w-full max-w-lg rounded-3xl p-5 sm:p-6"
+            className="glass relative w-full max-w-lg rounded-[12px] p-5 sm:p-6"
           >
-            <span className="grid h-10 w-10 place-items-center rounded-2xl border border-emerald-400/35 bg-emerald-400/10 text-emerald-300">
+            <span className="grid h-10 w-10 place-items-center rounded-2xl border border-violet/35 bg-violet/10 text-violet">
               <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
             </span>
             <h2 id="recovery-codes-title" className="mt-3 font-display text-xl font-bold text-ink">

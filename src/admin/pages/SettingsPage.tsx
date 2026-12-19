@@ -203,7 +203,7 @@ export function SettingsPage() {
                   </h2>
                   <p className="mt-0.5 text-xs text-muted">How writes are restricted</p>
                 </div>
-                <ShieldCheck className="h-5 w-5 text-emerald-300" aria-hidden="true" />
+                <ShieldCheck className="h-5 w-5 text-violet" aria-hidden="true" />
               </div>
 
               <ul className="mt-4 space-y-2.5 text-[13px] leading-6 text-muted">

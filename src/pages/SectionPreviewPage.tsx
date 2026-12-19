@@ -21,11 +21,29 @@ import { BrowserPreview } from '../components/sections/BrowserPreview'
 
 const ACCENTS: Record<
   PreviewSectionId,
-  { hex: string; soft: string; header: 'cyan' | 'violet' | 'magenta'; icon: typeof BriefcaseBusiness }
+  { color: string; border: string; soft: string; header: 'cyan' | 'violet' | 'magenta'; icon: typeof BriefcaseBusiness }
 > = {
-  professional: { hex: '#00B7FF', soft: 'rgba(0,183,255,0.14)', header: 'cyan', icon: BriefcaseBusiness },
-  academic: { hex: '#A46BFF', soft: 'rgba(147,59,255,0.16)', header: 'violet', icon: GraduationCap },
-  social: { hex: '#F06BC4', soft: 'rgba(240,46,172,0.15)', header: 'magenta', icon: Users },
+  professional: {
+    color: 'rgb(var(--accent))',
+    border: 'rgba(var(--accent) / 0.45)',
+    soft: 'rgba(var(--accent) / 0.12)',
+    header: 'cyan',
+    icon: BriefcaseBusiness,
+  },
+  academic: {
+    color: 'rgb(var(--accent-2))',
+    border: 'rgba(var(--accent-2) / 0.45)',
+    soft: 'rgba(var(--accent-2) / 0.14)',
+    header: 'violet',
+    icon: GraduationCap,
+  },
+  social: {
+    color: 'rgb(var(--accent-3))',
+    border: 'rgba(var(--accent-3) / 0.45)',
+    soft: 'rgba(var(--accent-3) / 0.14)',
+    header: 'magenta',
+    icon: Users,
+  },
 }
 
 const ABOUT_TITLES: Record<PreviewSectionId, string> = {
@@ -60,12 +78,12 @@ export function SectionPreviewPage({ sectionId }: SectionPreviewPageProps) {
       <div className="shell py-20">
         <GlassCard className="mx-auto max-w-xl p-8 text-center">
           <span
-            className="mx-auto grid h-12 w-12 place-items-center rounded-2xl border"
-            style={{ borderColor: `${accent.hex}44`, background: accent.soft, color: accent.hex }}
+            className="mx-auto grid h-12 w-12 place-items-center rounded-[10px] border"
+            style={{ borderColor: accent.border, background: accent.soft, color: accent.color }}
           >
             <Icon className="h-5 w-5" aria-hidden="true" />
           </span>
-          <h1 className="mt-4 font-display text-2xl font-bold tracking-tight text-ink">
+          <h1 className="mt-4 font-display text-2xl font-semibold tracking-[-0.02em] text-ink">
             This section is not published
           </h1>
           <p className="mt-2 text-sm leading-6 text-muted">
@@ -122,17 +140,22 @@ export function SectionPreviewPage({ sectionId }: SectionPreviewPageProps) {
       </PageHeader>
 
       <section className="shell pt-7 sm:pt-9" aria-label={`${title} live preview`}>
-        <BrowserPreview section={section} source={source} accentHex={accent.hex} />
+        <BrowserPreview section={section} source={source} accentHex={accent.color} />
       </section>
 
       <section className="shell pt-10 pb-16" aria-labelledby="about-heading">
-        <div className="glass rounded-3xl p-5 sm:p-7">
+        <div className="glass relative overflow-hidden rounded-[12px] p-5 sm:p-7">
+          <span
+            className="pointer-events-none absolute inset-x-0 top-0 h-[3px]"
+            style={{ background: accent.color }}
+            aria-hidden="true"
+          />
           <div className="grid gap-7 lg:grid-cols-[1.35fr_0.65fr]">
             <div>
               <p className="eyebrow mb-2">About this section</p>
               <h2
                 id="about-heading"
-                className="font-display text-2xl font-bold tracking-tight text-ink sm:text-[28px]"
+                className="font-display text-2xl font-semibold tracking-[-0.025em] text-ink sm:text-[30px]"
               >
                 {ABOUT_TITLES[sectionId]}
               </h2>
@@ -144,18 +167,18 @@ export function SectionPreviewPage({ sectionId }: SectionPreviewPageProps) {
                 {section.highlights.map((highlight, index) => (
                   <div
                     key={`${highlight.title}-${index}`}
-                    className="rounded-2xl border border-line/20 bg-page/35 p-3.5"
+                    className="rounded-[8px] border border-line/20 bg-page/45 p-3.5"
                   >
                     <div className="flex items-center gap-2">
                       <span
-                        className="grid h-6 w-6 shrink-0 place-items-center rounded-full border text-[10px] font-bold"
+                        className="grid h-6 w-6 shrink-0 place-items-center rounded-full border font-mono text-[9px] font-bold"
                         style={{
-                          borderColor: `${accent.hex}44`,
+                          borderColor: accent.border,
                           background: accent.soft,
-                          color: accent.hex,
+                          color: accent.color,
                         }}
                       >
-                        {index + 1}
+                        {String(index + 1).padStart(2, '0')}
                       </span>
                       <h3 className="text-[12.5px] font-semibold text-ink">{highlight.title}</h3>
                     </div>
@@ -171,14 +194,14 @@ export function SectionPreviewPage({ sectionId }: SectionPreviewPageProps) {
               <SmartImage
                 src={section.image}
                 alt={`${section.name} section`}
-                className="aspect-[4/3] w-full rounded-2xl border border-line/20"
+                className="aspect-[4/3] w-full rounded-[8px] border border-line/20"
                 imgClassName="h-full w-full object-cover"
                 fallbackLabel={`${section.name} image unavailable`}
               />
 
               {configuredLinks.length ? (
-                <div className="rounded-2xl border border-line/20 bg-page/35 p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+                <div className="rounded-[8px] border border-line/20 bg-page/45 p-3.5">
+                  <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.16em] text-muted/75">
                     Related links
                   </p>
                   <ul className="mt-2 space-y-1.5">

@@ -28,8 +28,8 @@ const ToastContext = createContext<ToastContextValue | null>(null)
 
 const toneStyles: Record<ToastTone, string> = {
   info: 'text-accent border-accent/35',
-  success: 'text-emerald-400 border-emerald-400/35',
-  warning: 'text-amber-400 border-amber-400/35',
+  success: 'text-violet border-violet/40',
+  warning: 'text-magenta border-magenta/40',
 }
 
 const toneIcon = {

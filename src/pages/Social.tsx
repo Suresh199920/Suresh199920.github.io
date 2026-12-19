@@ -123,7 +123,7 @@ export function Social() {
           />
           <GalleryGrid images={gallery} limit={8} showFilters={false} />
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line/20 bg-surface/25 px-4 py-3">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-line/20 bg-surface/40 px-4 py-3">
             <p className="text-[10px] uppercase tracking-[0.14em] text-muted/60">
               {gallery.length} photographs across {new Set(gallery.map((image) => image.category)).size} categories
             </p>

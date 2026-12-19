@@ -16,13 +16,13 @@ export function EducationTimeline({ qualifications }: EducationTimelineProps) {
       {qualifications.map((item, index) => (
         <li key={item.id} className="relative">
           <span
-            className="absolute -left-[31px] top-6 grid h-4 w-4 place-items-center rounded-full border border-accent/50 bg-page shadow-[0_0_18px_rgba(0,183,255,0.35)] sm:-left-[39px]"
+            className="absolute -left-[31px] top-6 grid h-4 w-4 place-items-center rounded-full border border-accent/60 bg-page shadow-[0_0_0_4px_rgba(var(--accent)/0.12)] sm:-left-[39px]"
             aria-hidden="true"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           </span>
 
-          <div className="glass card-lift rounded-2xl p-5">
+          <div className="glass card-lift rounded-[10px] p-5">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="flex min-w-0 items-start gap-3">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-line/25 bg-page/40 text-accent">

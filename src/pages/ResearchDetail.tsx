@@ -29,10 +29,10 @@ import { profile } from '../data/profile'
 import { isConfiguredUrl } from '../lib/utils'
 
 const statusStyle: Record<string, string> = {
-  Published: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
-  'Under review': 'border-accent/25 bg-accent/10 text-accent',
-  'In preparation': 'border-violet/30 bg-violet/10 text-violet',
-  Draft: 'border-amber-400/30 bg-amber-400/10 text-amber-300',
+  Published: 'border-violet/40 bg-violet/10 text-violet',
+  'Under review': 'border-accent/35 bg-accent/10 text-accent',
+  'In preparation': 'border-magenta/40 bg-magenta/10 text-magenta',
+  Draft: 'border-line/35 bg-line/10 text-muted',
 }
 
 export function ResearchDetail() {
@@ -110,7 +110,7 @@ export function ResearchDetail() {
       </PageHeader>
 
       <div className="shell py-8 sm:py-10">
-        <div className="relative overflow-hidden rounded-3xl border border-line/25">
+        <div className="relative overflow-hidden rounded-[12px] border border-line/25 bg-[#1a1612]">
           <SmartImage
             src={paper.cover}
             alt=""
@@ -118,17 +118,17 @@ export function ResearchDetail() {
             className="aspect-[21/8] w-full"
             fallbackLabel="Research cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#03152F]/75 via-transparent to-transparent" />
-          <span className="absolute bottom-4 left-4 rounded-full border border-white/20 bg-[#03152F]/65 px-3 py-1 text-[9px] font-medium uppercase tracking-[0.14em] text-white/75 backdrop-blur">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1a1612]/85 via-[#1a1612]/10 to-transparent" />
+          <span className="absolute bottom-4 left-4 rounded-full border border-[#f4efe6]/25 bg-[#1a1612]/70 px-3 py-1 font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-[#f4efe6]/85 backdrop-blur">
             {paper.area}
           </span>
         </div>
 
         {paper.status !== 'Published' ? (
-          <div className="mt-5 flex items-start gap-2 rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3">
-            <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
-            <p className="text-[11px] leading-5 text-amber-100/80">
-              <strong className="font-semibold text-amber-200">Working research.</strong>{' '}
+          <div className="mt-5 flex items-start gap-2.5 rounded-[10px] border border-magenta/35 bg-magenta/10 px-4 py-3">
+            <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-magenta" aria-hidden="true" />
+            <p className="text-[11px] leading-5 text-muted">
+              <strong className="font-semibold text-ink">Working research.</strong>{' '}
               This entry is labelled “{paper.status}”. Findings below are preliminary or
               draft material, not a completed peer-reviewed result.
             </p>
@@ -186,7 +186,7 @@ export function ResearchDetail() {
                 {paper.findings.map((finding) => (
                   <div
                     key={finding}
-                    className="rounded-xl border border-line/20 bg-surface/25 px-4 py-3 text-[12px] leading-6 text-muted"
+                    className="rounded-[8px] border border-line/20 bg-surface/40 px-4 py-3 text-[12px] leading-6 text-muted"
                   >
                     {finding}
                   </div>
@@ -231,7 +231,7 @@ export function ResearchDetail() {
               </div>
             </section>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line/20 bg-surface/25 px-5 py-4">
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-line/25 bg-surface/40 px-5 py-4">
               <div>
                 <p className="text-[12px] font-semibold text-ink">
                   Interested in this research?
@@ -250,7 +250,7 @@ export function ResearchDetail() {
               {previous ? (
                 <Link
                   to={`/academic/research/${previous.slug}`}
-                  className="group glass rounded-2xl p-4 transition hover:border-accent/40"
+                  className="group glass rounded-[10px] p-4 transition hover:border-accent/40"
                 >
                   <p className="flex items-center gap-1 text-[9px] uppercase tracking-[0.14em] text-muted/60">
                     <ArrowLeft className="h-3 w-3" aria-hidden="true" />
@@ -266,7 +266,7 @@ export function ResearchDetail() {
               {next ? (
                 <Link
                   to={`/academic/research/${next.slug}`}
-                  className="group glass rounded-2xl p-4 text-right transition hover:border-accent/40"
+                  className="group glass rounded-[10px] p-4 text-right transition hover:border-accent/40"
                 >
                   <p className="flex items-center justify-end gap-1 text-[9px] uppercase tracking-[0.14em] text-muted/60">
                     Next research
@@ -345,7 +345,7 @@ export function ResearchDetail() {
             </GlassCard>
 
             {related.length > 0 ? (
-              <div className="rounded-2xl border border-line/20 bg-surface/25 p-4">
+              <div className="rounded-[10px] border border-line/20 bg-surface/40 p-4">
                 <p className="flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-muted/65">
                   <Copy className="h-3 w-3" aria-hidden="true" />
                   More research

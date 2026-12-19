@@ -90,7 +90,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-[115] flex items-start justify-center overflow-y-auto bg-[#020d1f]/80 px-4 pb-10 pt-[12vh] backdrop-blur-md"
+          className="fixed inset-0 z-[115] flex items-start justify-center overflow-y-auto bg-[#14110e]/70 px-4 pb-10 pt-[12vh] backdrop-blur-sm"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) onClose()
           }}
@@ -105,7 +105,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
             exit={{ opacity: 0, y: -8, scale: 0.99 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onKeyDown={handleKeyDown}
-            className="glass w-full max-w-2xl overflow-hidden rounded-3xl border-line/40 shadow-2xl"
+            className="glass w-full max-w-2xl overflow-hidden rounded-[12px] border-line/40 shadow-2xl"
           >
             <div className="flex items-center gap-3 border-b border-line/20 px-5 py-4">
               <Search className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
