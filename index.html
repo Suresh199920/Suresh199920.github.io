@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="dark" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#03152F" />
+
+    <title>Eng. Sureshkumar — Building Services Specialist</title>
+    <meta
+      name="description"
+      content="Eng. Sureshkumar — MEP engineer, BMS specialist and research enthusiast building smarter, sustainable and connected spaces."
+    />
+    <meta name="author" content="Eng. Sureshkumar" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Eng. Sureshkumar — Building Services Specialist" />
+    <meta
+      property="og:description"
+      content="MEP engineering, BMS and HVAC operations, research, photography and technical knowledge."
+    />
+    <meta property="og:image" content="/assets/hero/riyadh-skyline.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('sk-portfolio-theme')
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark'
+          document.documentElement.dataset.theme = theme
+          document.documentElement.classList.toggle('dark', theme === 'dark')
+          document.documentElement.style.colorScheme = theme
+        } catch (error) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

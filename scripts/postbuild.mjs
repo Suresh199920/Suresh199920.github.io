@@ -1,0 +1,19 @@
+/**
+ * GitHub Pages does not rewrite unknown paths to index.html. Copying the built
+ * index.html to 404.html lets the SPA boot for deep links such as /projects or
+ * /academic and lets React Router render the right page.
+ */
+import { copyFileSync, existsSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+const distDir = resolve('dist')
+const indexFile = resolve(distDir, 'index.html')
+const fallbackFile = resolve(distDir, '404.html')
+
+if (!existsSync(indexFile)) {
+  console.error('postbuild: dist/index.html was not found. Run the build first.')
+  process.exit(1)
+}
+
+copyFileSync(indexFile, fallbackFile)
+console.log('postbuild: copied dist/index.html to dist/404.html for SPA deep links.')

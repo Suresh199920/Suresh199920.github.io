@@ -1,0 +1,307 @@
+import { useMemo, useState } from 'react'
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Globe,
+  Layers,
+  MonitorSmartphone,
+  Rocket,
+  Wrench,
+  type LucideIcon,
+} from 'lucide-react'
+import { PageHeader } from '../components/common/PageHeader'
+import { Reveal, SectionHeading } from '../components/common/Reveal'
+import { SmartImage } from '../components/common/SmartImage'
+import { GitHubIcon } from '../components/common/BrandIcons'
+import { ProjectCard } from '../components/projects/ProjectCard'
+import { buttonStyles } from '../components/common/Button'
+import { useDocumentMeta } from '../hooks/useDocumentMeta'
+import {
+  countForFilter,
+  featuredProject,
+  liveProjects,
+  projectFilters,
+  projects,
+  projectsForFilter,
+  type ProjectFilter,
+  type ProjectKind,
+} from '../data/projects'
+
+interface KindMeta {
+  kind: ProjectKind
+  filter: Exclude<ProjectFilter, 'All'>
+  icon: LucideIcon
+  blurb: string
+  accent: string
+}
+
+const KIND_META: KindMeta[] = [
+  {
+    kind: 'Website',
+    filter: 'Websites',
+    icon: Globe,
+    blurb: 'Published, public-facing sites you can open and read.',
+    accent: '#00B7FF',
+  },
+  {
+    kind: 'Web app',
+    filter: 'Web apps',
+    icon: MonitorSmartphone,
+    blurb: 'Interactive applications with sign-in, data or an admin studio.',
+    accent: '#A46BFF',
+  },
+  {
+    kind: 'Tool',
+    filter: 'Tools',
+    icon: Wrench,
+    blurb: 'Engineering and automation utilities with a written or visual output.',
+    accent: '#F06BC4',
+  },
+]
+
+export function Projects() {
+  const [filter, setFilter] = useState<ProjectFilter>('All')
+  useDocumentMeta(
+    'Projects & Launchpad',
+    'Websites, web applications and engineering tools built by Eng. Sureshkumar — organised by kind and ready to launch.',
+  )
+
+  const visible = useMemo(() => projectsForFilter(filter), [filter])
+
+  return (
+    <div data-section="professional">
+      <PageHeader
+        eyebrow="Launchpad · projects"
+        title={
+          <>
+            Websites, web apps and{' '}
+            <span className="text-gradient">engineering tools</span>
+          </>
+        }
+        subtitle="Three separate kinds of work. Websites are public sites, web applications are interactive products, and tools are engineering utilities. Every live button opens a real deployment in a new tab; anything unpublished says so."
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Projects' }]}
+        accent="cyan"
+        variant="professional"
+      >
+        <span className="chip">
+          <Rocket className="h-3 w-3 text-accent" aria-hidden="true" />
+          {liveProjects.length} live sites
+        </span>
+        <span className="chip">
+          <Layers className="h-3 w-3 text-violet" aria-hidden="true" />
+          {projects.length} projects
+        </span>
+        <span className="chip">
+          <GitHubIcon className="h-3 w-3 text-magenta" aria-hidden="true" />
+          Source linked where public
+        </span>
+      </PageHeader>
+
+      {/* The taxonomy, stated explicitly — this is the fix for mixed categories. */}
+      <section className="shell pt-8 sm:pt-10" aria-labelledby="kinds-heading">
+        <h2 id="kinds-heading" className="sr-only">
+          Project categories
+        </h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {KIND_META.map((meta, index) => {
+            const Icon = meta.icon
+            const count = countForFilter(meta.filter)
+            return (
+              <Reveal key={meta.kind} delay={index * 0.05}>
+                <button
+                  type="button"
+                  onClick={() => setFilter(meta.filter)}
+                  aria-pressed={filter === meta.filter}
+                  className={`group relative flex h-full w-full items-start gap-3 overflow-hidden rounded-2xl border p-4 text-left transition duration-300 hover:-translate-y-0.5 ${
+                    filter === meta.filter
+                      ? 'border-line/50 bg-white/[0.06]'
+                      : 'border-line/20 bg-surface/20 hover:border-line/40'
+                  }`}
+                >
+                  <span
+                    className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full blur-2xl motion-safe:animate-pulse-soft"
+                    style={{ background: `${meta.accent}26` }}
+                    aria-hidden="true"
+                  />
+                  <span
+                    className="relative mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl border"
+                    style={{ borderColor: `${meta.accent}44`, background: `${meta.accent}14`, color: meta.accent }}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span className="relative min-w-0">
+                    <span className="flex items-baseline gap-2">
+                      <span className="font-display text-[14px] font-bold text-ink">{meta.kind}</span>
+                      <span className="font-mono text-[10px]" style={{ color: meta.accent }}>
+                        {count}
+                      </span>
+                    </span>
+                    <span className="mt-1 block text-[11px] leading-5 text-muted">{meta.blurb}</span>
+                  </span>
+                </button>
+              </Reveal>
+            )
+          })}
+        </div>
+      </section>
+
+      {featuredProject ? (
+        <section className="shell pt-8 sm:pt-10" aria-labelledby="featured-heading">
+          <article className="relative grid overflow-hidden rounded-3xl border border-line/25 bg-[#041730] shadow-[0_36px_90px_-52px_rgba(0,183,255,0.55)] lg:grid-cols-[1.12fr_0.88fr]">
+            <div
+              className="pointer-events-none absolute -left-16 top-1/2 h-56 w-56 -translate-y-1/2 rounded-full bg-accent/15 blur-3xl motion-safe:animate-pulse-soft"
+              aria-hidden="true"
+            />
+            <div className="relative min-h-[240px] overflow-hidden border-b border-line/20 lg:border-b-0 lg:border-r">
+              {featuredProject.image ? (
+                <SmartImage
+                  src={featuredProject.image}
+                  alt={`${featuredProject.name} preview`}
+                  className="absolute inset-0 h-full w-full"
+                  imgClassName="h-full w-full object-cover object-top"
+                  fallbackLabel={featuredProject.name}
+                />
+              ) : null}
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-[#041730]/80 via-transparent to-[#041730]/20"
+                aria-hidden="true"
+              />
+              <div className="pointer-events-none absolute inset-0 blueprint opacity-20" aria-hidden="true" />
+              <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-300/30 bg-emerald-400/15 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-emerald-200 backdrop-blur">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 motion-safe:animate-pulse-soft" aria-hidden="true" />
+                Live now
+              </span>
+              <span className="absolute bottom-4 left-4 font-mono text-[9px] uppercase tracking-[0.2em] text-white/50">
+                Featured / {featuredProject.kind}
+              </span>
+            </div>
+
+            <div className="relative flex flex-col justify-center p-6 sm:p-8">
+              <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                <Rocket className="h-3.5 w-3.5" aria-hidden="true" />
+                Start here
+              </p>
+              <h2
+                id="featured-heading"
+                className="mt-3 font-display text-[28px] font-extrabold leading-tight tracking-tight text-white sm:text-[34px]"
+              >
+                {featuredProject.name}
+              </h2>
+              <p className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-accent/80">
+                {featuredProject.tagline}
+              </p>
+              <p className="mt-4 text-[12.5px] leading-6 text-white/65">{featuredProject.description}</p>
+
+              <div className="mt-5 flex flex-wrap gap-1.5">
+                {featuredProject.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-md border border-white/15 bg-white/[0.06] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-white/60"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                {featuredProject.url ? (
+                  <a
+                    href={featuredProject.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buttonStyles('primary', 'md')}
+                  >
+                    Launch the site
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                ) : null}
+                {featuredProject.repoUrl ? (
+                  <a
+                    href={featuredProject.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buttonStyles('ghost', 'md')}
+                  >
+                    <GitHubIcon className="h-4 w-4" aria-hidden="true" />
+                    View source
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          </article>
+        </section>
+      ) : null}
+
+      <section className="shell pt-12 sm:pt-14" aria-labelledby="all-projects-heading">
+        <SectionHeading
+          eyebrow="Browse by kind"
+          title={filter === 'All' ? 'All projects' : filter}
+          subtitle="Pick a kind above or use the filters. Nothing here is a mock link — live sites were checked, and unpublished work is labelled honestly."
+        />
+
+        <div className="mb-6 flex flex-wrap gap-1.5" role="group" aria-label="Filter projects by kind">
+          {projectFilters.map((category) => {
+            const active = filter === category
+            return (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setFilter(category)}
+                aria-pressed={active}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[10.5px] font-medium transition ${
+                  active
+                    ? 'border-accent/50 bg-accent/12 text-accent'
+                    : 'border-line/25 text-muted hover:border-line/50 hover:text-ink'
+                }`}
+              >
+                {category}
+                <span className="font-mono text-[9px] opacity-60">{countForFilter(category)}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {visible.map((project, index) => (
+            <Reveal key={`${filter}-${project.id}`} delay={index * 0.04} className="h-full">
+              <ProjectCard project={project} index={projects.indexOf(project)} />
+            </Reveal>
+          ))}
+        </div>
+
+        {visible.length === 0 ? (
+          <div className="rounded-2xl border border-line/25 bg-page/30 p-8 text-center">
+            <p className="text-sm text-muted">No projects in this category yet.</p>
+          </div>
+        ) : null}
+      </section>
+
+      <section className="shell pt-12 pb-4 sm:pt-16" aria-label="Launchpad principles">
+        <div className="grid gap-3 rounded-3xl border border-line/20 bg-surface/20 p-5 sm:grid-cols-3 sm:p-6">
+          {[
+            {
+              title: 'Kind, not topic',
+              text: 'A website, a web application and a tool are different things. The filter follows what each project is, not where its content belongs.',
+            },
+            {
+              title: 'Verified links only',
+              text: 'Every live button points at a real, deployed site. Unpublished work says so instead of pretending.',
+            },
+            {
+              title: 'Source in the open',
+              text: 'Public repositories are linked next to the project; local builds are labelled as such.',
+            },
+          ].map((item) => (
+            <div key={item.title} className="rounded-2xl border border-line/15 bg-page/25 p-4">
+              <p className="flex items-center gap-2 text-[12px] font-semibold text-ink">
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+                {item.title}
+              </p>
+              <p className="mt-1.5 text-[11px] leading-5 text-muted">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  )
+}
