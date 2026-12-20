@@ -299,6 +299,23 @@ select,
     transform: perspective(1100px) rotateX(2deg) rotateY(-2deg) rotateZ(0deg);
   }
 
+  /* The accent line is terracotta, so its extrusion uses deep ink tones. */
+  .hero-name-3d-accent {
+    text-shadow:
+      1px 1px 0 rgb(var(--ink-panel)),
+      2px 2px 0 rgb(var(--ink-panel)),
+      3px 3px 0 rgb(var(--ink-panel)),
+      4px 4px 0 rgb(var(--ink-panel) / 0.94),
+      5px 5px 0 rgb(var(--ink-panel) / 0.88),
+      6px 6px 0 rgb(var(--ink-panel) / 0.82),
+      7px 7px 0 rgb(var(--ink-panel) / 0.76),
+      8px 8px 0 rgb(var(--ink-panel) / 0.68),
+      9px 9px 0 rgb(var(--ink-panel) / 0.6),
+      10px 10px 0 rgb(var(--ink-panel) / 0.5),
+      12px 14px 0 rgb(var(--ink-panel) / 0.22),
+      18px 22px 28px rgba(var(--line) / 0.28);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hero-name-3d {
       transition: none;
