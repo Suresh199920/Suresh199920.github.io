@@ -28,9 +28,9 @@ const CURRENT = [
     icon: BriefcaseBusiness,
     ink: 'rgb(var(--accent))',
     soft: 'rgba(var(--accent) / 0.16)',
-    title: 'BMS (Operation & Technical) Lead',
-    meta: 'Dr. Sulaiman Al Habib Medical Group · Jun 2024 — Present',
-    note: 'Riyadh, Saudi Arabia',
+    title: 'BMS & ELV Engineer',
+    meta: 'Awtad · Riyadh, Saudi Arabia',
+    note: 'Current role · Building management & extra-low-voltage systems',
   },
   {
     icon: GraduationCap,

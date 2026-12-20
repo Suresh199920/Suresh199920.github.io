@@ -17,7 +17,7 @@ import { buttonStyles } from '../common/Button'
 
 const ROLES = [
   { label: 'MEP Engineer', ink: 'rgb(var(--accent))' },
-  { label: 'BMS Specialist', ink: 'rgb(var(--accent-2))' },
+  { label: 'BMS & ELV Engineer', ink: 'rgb(var(--accent-2))' },
   { label: 'Research Enthusiast', ink: 'rgb(var(--accent-3))' },
 ]
 
