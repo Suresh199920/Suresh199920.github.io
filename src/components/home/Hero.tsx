@@ -44,12 +44,12 @@ export function Hero() {
   const heading = (settings.heroHeading || profile.firstName).trim()
   const description = settings.heroDescription || profile.shortBio
 
-  // Split the display name into a roman given name and an italic surname.
+  // Split a multi-word display name into a roman given name and an italic surname.
+  // A single-word name stays whole on one line.
   const words = heading.split(/\s+/)
-  const nameFirst =
-    words.length > 1 ? words.slice(0, -1).join(' ') : heading.slice(0, Math.ceil(heading.length / 2))
-  const nameLast =
-    words.length > 1 ? words[words.length - 1] : heading.slice(Math.ceil(heading.length / 2))
+  const isSingleWord = words.length === 1
+  const nameFirst = isSingleWord ? heading : words.slice(0, -1).join(' ')
+  const nameLast = isSingleWord ? '' : words[words.length - 1]
 
   const handleCv = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (isConfiguredUrl(CV_URL)) return
@@ -118,12 +118,20 @@ export function Hero() {
               {...fadeUp(0.07)}
               className="mt-3 font-display leading-[0.86] tracking-[-0.035em] text-ink"
             >
-              <span className="block text-[clamp(3.9rem,9.2vw,8.2rem)] font-semibold">
-                {nameFirst}
-              </span>
-              <span className="serif-accent -mt-1 block pb-2 text-[clamp(4.4rem,10.6vw,9.5rem)] leading-[0.82] text-accent sm:pl-1">
-                {nameLast}
-              </span>
+              {isSingleWord ? (
+                <span className="block text-[clamp(3.2rem,10vw,8rem)] font-semibold">
+                  {nameFirst}
+                </span>
+              ) : (
+                <>
+                  <span className="block text-[clamp(3.9rem,9.2vw,8.2rem)] font-semibold">
+                    {nameFirst}
+                  </span>
+                  <span className="serif-accent -mt-1 block pb-2 text-[clamp(4.4rem,10.6vw,9.5rem)] leading-[0.82] text-accent sm:pl-1">
+                    {nameLast}
+                  </span>
+                </>
+              )}
             </motion.h1>
 
             <motion.ul
