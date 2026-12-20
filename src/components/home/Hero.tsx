@@ -119,10 +119,10 @@ export function Hero() {
               {...fadeUp(0.07)}
               className="mt-3 font-display leading-[0.86] tracking-[-0.035em] text-ink"
             >
-              <span className="hero-name-3d block text-[clamp(3.9rem,9.2vw,8.2rem)] font-semibold">
+              <span className="block text-[clamp(3.9rem,9.2vw,8.2rem)] font-semibold">
                 {nameFirst}
               </span>
-              <span className="hero-name-3d hero-name-3d-accent serif-accent -mt-1 block pb-2 text-[clamp(4.4rem,10.6vw,9.5rem)] leading-[0.82] text-accent sm:pl-1">
+              <span className="serif-accent -mt-1 block pb-2 text-[clamp(4.4rem,10.6vw,9.5rem)] leading-[0.82] text-accent sm:pl-1">
                 {nameLast}
               </span>
             </motion.h1>
