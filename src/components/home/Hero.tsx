@@ -119,15 +119,15 @@ export function Hero() {
               className="mt-3 font-display leading-[0.86] tracking-[-0.035em] text-ink"
             >
               {isSingleWord ? (
-                <span className="block text-[clamp(3.2rem,10vw,8rem)] font-semibold">
+                <span className="hero-name-3d text-[clamp(3.2rem,10vw,8rem)] font-semibold">
                   {nameFirst}
                 </span>
               ) : (
                 <>
-                  <span className="block text-[clamp(3.9rem,9.2vw,8.2rem)] font-semibold">
+                  <span className="hero-name-3d block text-[clamp(3.9rem,9.2vw,8.2rem)] font-semibold">
                     {nameFirst}
                   </span>
-                  <span className="serif-accent -mt-1 block pb-2 text-[clamp(4.4rem,10.6vw,9.5rem)] leading-[0.82] text-accent sm:pl-1">
+                  <span className="hero-name-3d serif-accent -mt-1 block pb-2 text-[clamp(4.4rem,10.6vw,9.5rem)] leading-[0.82] text-accent sm:pl-1">
                     {nameLast}
                   </span>
                 </>

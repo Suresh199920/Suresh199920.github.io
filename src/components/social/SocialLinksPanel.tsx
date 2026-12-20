@@ -9,10 +9,9 @@ import { isConfiguredUrl } from '../../lib/utils'
 export function SocialLinksPanel() {
   const { social } = useSiteContent()
 
-  const links = useMemo(
-    () => social.filter((link) => link.enabled).map(toSocialLink),
-    [social],
-  )
+  // Show every platform in the section; unconfigured profiles render as
+  // clearly-labelled "not configured" buttons instead of invented links.
+  const links = useMemo(() => social.map(toSocialLink), [social])
   const missing = links.filter((link) => !isConfiguredUrl(link.href)).length
 
   return (
