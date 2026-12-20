@@ -118,7 +118,7 @@ export const CONTACT_TIMEZONE = 'Arabia Standard Time (GMT+3)'
 export const SITE_NAME = 'Eng. Sureshkumar'
 export const SITE_TITLE = 'Eng. Sureshkumar — Building Services Specialist'
 export const SITE_DESCRIPTION =
-  'BMS & ELV Engineer and MEP engineer delivering building management systems, extra-low-voltage infrastructure and efficient building services.'
+  'BMS & ELV Engineer working with Johnson Controls Metasys/FX across HVAC, lighting, fire alarm, access control and energy systems — plus MEP engineering and research.'
 export const SITE_YEAR = 2026
 
 export const SETUP_HINTS = {

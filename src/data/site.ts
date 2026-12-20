@@ -41,7 +41,7 @@ export const previewSections: PreviewSection[] = [
       {
         title: 'Professional Experience',
         description:
-          'BMS & ELV Engineer at Awtad, with earlier BMS operations and MEP project experience in Saudi Arabia and Sri Lanka.',
+          'BMS & ELV Engineer at Awtad working with Johnson Controls Metasys/FX, with earlier BMS operations and MEP project experience in Saudi Arabia and Sri Lanka.',
       },
       {
         title: 'Engineering Skills',
@@ -56,7 +56,7 @@ export const previewSections: PreviewSection[] = [
       {
         title: 'BMS & Building Automation',
         description:
-          'Alarm management, trend analysis, chiller sequencing and VFD optimisation in live facilities.',
+          'Johnson Controls Metasys/FX configuration, alarm and trend management, integrations with HVAC, lighting, fire alarm, access control and energy metering, plus energy optimisation and reporting.',
       },
       {
         title: 'Projects & Achievements',

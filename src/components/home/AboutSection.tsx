@@ -30,7 +30,7 @@ const CURRENT = [
     soft: 'rgba(var(--accent) / 0.16)',
     title: 'BMS & ELV Engineer',
     meta: 'Awtad · Riyadh, Saudi Arabia',
-    note: 'Current role · Building management & extra-low-voltage systems',
+    note: 'Johnson Controls Metasys / FX · BMS & ELV systems',
   },
   {
     icon: GraduationCap,
