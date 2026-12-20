@@ -22,6 +22,12 @@ function copy404(distDir) {
 }
 
 copy404(resolve('dist'))
-copy404(resolve('dist-social'))
+
+// The social-mode bundle is optional (CI only builds the main app).
+if (existsSync(resolve('dist-social', 'index.html'))) {
+  copy404(resolve('dist-social'))
+} else {
+  console.log('postbuild: dist-social not built — skipped 404.html copy for social bundle.')
+}
 
 console.log('postbuild: done.')
