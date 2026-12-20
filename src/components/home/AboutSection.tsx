@@ -28,7 +28,7 @@ const CURRENT = [
     icon: BriefcaseBusiness,
     ink: 'rgb(var(--accent))',
     soft: 'rgba(var(--accent) / 0.16)',
-    title: 'BMS Operation & Technical Support',
+    title: 'BMS (Operation & Technical) Lead',
     meta: 'Dr. Sulaiman Al Habib Medical Group · Jun 2024 — Present',
     note: 'Riyadh, Saudi Arabia',
   },
@@ -56,7 +56,7 @@ const CURRENT = [
  */
 export function AboutSection() {
   const { toast } = useToast()
-  const [lead, ...restBio] = profile.bio.slice(0, 3)
+  const [lead, ...restBio] = profile.bio.slice(0, 4)
 
   return (
     <section

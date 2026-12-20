@@ -41,7 +41,7 @@ export const previewSections: PreviewSection[] = [
       {
         title: 'Professional Experience',
         description:
-          'BMS operation and technical support in a 24/7 hospital group, with earlier MEP project work in Saudi Arabia and Sri Lanka.',
+          'BMS (Operation & Technical) Lead in a 24/7 hospital group, with earlier BMS & ELV and MEP project experience in Saudi Arabia and Sri Lanka.',
       },
       {
         title: 'Engineering Skills',

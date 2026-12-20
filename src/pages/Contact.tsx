@@ -82,7 +82,7 @@ export function Contact() {
               </h2>
               <p className="mt-3 text-[12px] leading-6 text-muted">
                 I work where mechanical systems, controls and daily operations meet —
-                currently supporting BMS operations in a 24/7 hospital facility in Riyadh.
+                currently leading BMS operations in a 24/7 hospital facility in Riyadh.
                 I am open to MEP and building services opportunities across the GCC, and
                 always happy to discuss HVAC energy, building automation or research.
               </p>

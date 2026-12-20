@@ -118,7 +118,7 @@ export const CONTACT_TIMEZONE = 'Arabia Standard Time (GMT+3)'
 export const SITE_NAME = 'Eng. Sureshkumar'
 export const SITE_TITLE = 'Eng. Sureshkumar — Building Services Specialist'
 export const SITE_DESCRIPTION =
-  'MEP engineer, BMS specialist and research enthusiast building smarter, sustainable and connected spaces.'
+  'BMS (Operation & Technical) Lead, MEP engineer and research enthusiast keeping buildings efficient, resilient and connected.'
 export const SITE_YEAR = 2026
 
 export const SETUP_HINTS = {
