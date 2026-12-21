@@ -13,6 +13,7 @@ import { Projects } from './pages/Projects'
 import { SectionPreviewPage } from './pages/SectionPreviewPage'
 import { Gallery } from './pages/Gallery'
 import { KnowledgeHub } from './pages/KnowledgeHub'
+import { HvacActuatorsGuide } from './pages/HvacActuatorsGuide'
 import { Contact } from './pages/Contact'
 import { ResearchDetail } from './pages/ResearchDetail'
 import { BlogDetail } from './pages/BlogDetail'
@@ -73,6 +74,10 @@ export default function App() {
                     <Route path="social/blog/:slug" element={<BlogDetail />} />
                     <Route path="projects" element={<Projects />} />
                     <Route path="knowledge-hub" element={<KnowledgeHub />} />
+                    <Route
+                      path="knowledge-hub/types-of-actuators-in-hvac"
+                      element={<HvacActuatorsGuide />}
+                    />
                     <Route path="knowledge-hub/:slug" element={<ArticleDetail />} />
                     <Route path="contact" element={<Contact />} />
                     <Route path="*" element={<NotFound />} />

@@ -1,12 +1,27 @@
+import { useMemo } from 'react'
 import { BookOpen, Layers, Library, Sparkles } from 'lucide-react'
 import { PageHeader } from '../components/common/PageHeader'
 import { KnowledgeLibrary } from '../components/knowledge/KnowledgeLibrary'
 import { useContent } from '../context/ContentProvider'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
-import { knowledgeCategories } from '../data/knowledge'
+import {
+  hvacActuatorsGuideArticle,
+  knowledgeCategories,
+} from '../data/knowledge'
 
 export function KnowledgeHub() {
   const { content } = useContent()
+
+  // Keep the dedicated HVAC actuators guide pinned as the featured article
+  // even when the library is loaded from Supabase and does not contain it.
+  const articles = useMemo(
+    () => [
+      hvacActuatorsGuideArticle,
+      ...content.knowledge.filter((article) => article.slug !== hvacActuatorsGuideArticle.slug),
+    ],
+    [content.knowledge],
+  )
+
   useDocumentMeta(
     'Knowledge Hub',
     'A technical knowledge library covering MEP, HVAC, BMS, building automation, fire protection, electrical systems and smart buildings.',
@@ -32,7 +47,7 @@ export function KnowledgeHub() {
         </span>
         <span className="chip">
           <Library className="h-3 w-3 text-violet" aria-hidden="true" />
-          {content.knowledge.length} articles
+          {articles.length} articles
         </span>
       </PageHeader>
 
@@ -73,7 +88,7 @@ export function KnowledgeHub() {
           })}
         </div>
 
-        <KnowledgeLibrary articles={content.knowledge} />
+        <KnowledgeLibrary articles={articles} />
       </div>
     </div>
   )

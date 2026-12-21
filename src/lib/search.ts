@@ -1,4 +1,5 @@
 import type { ContentCollections, SearchEntry, SearchResultType } from '../types'
+import { hvacActuatorsGuideArticle } from '../data/knowledge'
 
 const weights: Record<SearchResultType, number> = {
   Research: 4,
@@ -59,7 +60,13 @@ export function buildSearchIndex(content: ContentCollections): SearchEntry[] {
     })
   }
 
-  for (const article of content.knowledge) {
+  const knowledge = content.knowledge.some(
+    (article) => article.slug === hvacActuatorsGuideArticle.slug,
+  )
+    ? content.knowledge
+    : [hvacActuatorsGuideArticle, ...content.knowledge]
+
+  for (const article of knowledge) {
     entries.push({
       id: `knowledge-${article.slug}`,
       type: 'Knowledge',

@@ -56,7 +56,8 @@ In social mode the Social nav item becomes the root (`/`) page, the breadcrumb d
 | `/social/gallery` | Social gallery | Filterable masonry gallery of nature, travel, architecture and personal photography with a keyboard-accessible lightbox |
 | `/social/blog/:slug` | Blog article | Full article with reading time, tags and related content |
 | `/projects` | Launchpad | Websites, web applications and tools kept as three separate kinds, with a featured live site, kind filters, verified launch links, public source links and honest status badges |
-| `/knowledge-hub` | Knowledge Hub | Searchable/filterable technical library, levels, categories and SVG technical diagrams |
+| `/knowledge-hub` | Knowledge Hub | Searchable/filterable technical library, levels, categories and SVG technical diagrams; pins the HVAC actuators field guide as the featured article |
+| `/knowledge-hub/types-of-actuators-in-hvac` | HVAC actuators field guide | Dedicated guide with four schematic SVG diagrams, reference equipment photos with lightbox, comparison table and field guide, based on the AircondLounge article |
 | `/knowledge-hub/:slug` | Knowledge article | Structured sections, references, related reading |
 | `/contact` | Contact | Validated form, direct email/phone/LinkedIn/GitHub, copy-to-clipboard, maps link |
 | `/admin` | Content Studio | Supabase-authenticated CRUD for all content collections, the three preview pages, social links, media uploads, the contact inbox and the security dashboard (not linked publicly) |

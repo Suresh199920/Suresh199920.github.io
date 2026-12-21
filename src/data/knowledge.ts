@@ -46,12 +46,84 @@ export const knowledgeCategories: {
   },
 ]
 
+export const HVAC_GUIDE_SLUG = 'types-of-actuators-in-hvac'
+
+/**
+ * Featured field guide. This article is rendered by the dedicated
+ * `HvacActuatorsGuide` page (with its own schematics, photos and comparison
+ * table), while this entry supplies its Knowledge Hub card, search keywords
+ * and fallback metadata.
+ */
+export const hvacActuatorsGuideArticle: KnowledgeArticle = {
+  slug: HVAC_GUIDE_SLUG,
+  title: '4 Types of Actuators in HVAC (Damper & Valve)',
+  category: 'HVAC Systems',
+  excerpt:
+    'A field guide to spring return on/off, air volume modulating, chilled water on/off and PIBCV modulating actuators — how each works, where it is used and how to tell them apart.',
+  cover: '/assets/knowledge/hvac-actuators/Types-of-Actuators-in-HVAC.jpg',
+  date: '2024-03-26',
+  displayDate: '26 March 2024',
+  readingTime: '12 min read',
+  level: 'Foundation',
+  tags: ['HVAC', 'Actuators', 'Dampers', 'Valves', 'BMS', 'Controls'],
+  diagram: null,
+  content: [
+    {
+      paragraphs: [
+        'Actuators are small motor devices that use little power to turn HVAC dampers and valves open or closed. On dampers they control airflow; on valves they control water flow rate. This field guide breaks down the four common types, what they must withstand and where each one belongs.',
+        'The guide includes schematic equipment diagrams, reference equipment photographs, a nine-criteria comparison table and a field guide with key terms.',
+      ],
+    },
+    {
+      heading: 'Spring return on/off actuator',
+      paragraphs: [
+        'Used on fire and smoke dampers to shut the damper on a signal or power loss. The mechanical spring closes the damper independently of electrical power, while high-grade actuators add an electronic fusible link for secondary protection.',
+      ],
+      bullets: [
+        'Two-position (open/closed) control with a mechanical spring return.',
+        'Fire and smoke damper duty to UL 555 and UL 555S, with 350°F (176°C) and 15-second closing requirements.',
+        'Motorised fire damper and actuator applications.',
+      ],
+    },
+    {
+      heading: 'Air volume modulating actuator',
+      paragraphs: [
+        'A non-spring-return damper actuator used on volume dampers and VAV boxes. The controller positions the damper from thermostat and air-quality signals, and many models provide position feedback and selectable control signals.',
+        'Because these actuators run constantly and are scattered near occupied spaces, low power and low noise matter.',
+      ],
+    },
+    {
+      heading: 'Chilled water on/off actuator',
+      paragraphs: [
+        'A compact two-position actuator for chilled water ball and globe valves on fan coil units. Gradual valve closing reduces water hammer risk and lets the cooling effect degrade slowly instead of stopping suddenly.',
+      ],
+    },
+    {
+      heading: 'PIBCV modulating actuator',
+      paragraphs: [
+        'A modulating actuator with valve linkage used on a pressure independent balancing control valve (PIBCV). The valve compensates for differential pressure changes, holding flow close to design, and many PIBCVs require their own dedicated actuator.',
+      ],
+    },
+  ],
+  references: [
+    'AircondLounge — “4 Types of Actuators in HVAC (Damper & Valve)” by Yu Chang Zhen, updated 26 March 2024.',
+    'UL 555 — Fire Dampers and Ceiling Dampers (as cited in the source article).',
+    'UL 555S — Smoke Dampers (as cited in the source article).',
+  ],
+  related: [
+    'chilled-water-plant-anatomy',
+    'bms-architecture-explained',
+    'commissioning-checklist-hvac-bms',
+  ],
+}
+
 /**
  * Technical library. These are original explanatory notes written for this
  * site, intentionally practical rather than academic. References point to
  * recognised standards and handbooks; no external links are fabricated.
  */
 export const knowledgeArticles: KnowledgeArticle[] = [
+  hvacActuatorsGuideArticle,
   {
     slug: 'mep-coordination-room-by-room-checklist',
     title: 'MEP Coordination: A Room-by-Room Checklist Before Installation',
