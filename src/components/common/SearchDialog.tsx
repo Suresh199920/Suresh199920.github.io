@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowRight,
   BookOpen,
+  BookOpenCheck,
   CornerDownLeft,
   FileText,
   FlaskConical,
@@ -14,10 +15,14 @@ import {
   X,
 } from 'lucide-react'
 import { useContent } from '../../context/ContentProvider'
-import { buildSearchIndex, searchEntries } from '../../lib/search'
+import {
+  aircondloungeSearchEntries,
+  buildSearchIndex,
+  searchEntries,
+} from '../../lib/search'
 import { useModal } from '../../hooks/useModal'
 import { cn } from '../../lib/utils'
-import type { SearchResultType } from '../../types'
+import type { SearchEntry, SearchResultType } from '../../types'
 
 interface SearchDialogProps {
   open: boolean
@@ -30,9 +35,18 @@ const typeIcon: Record<SearchResultType, typeof FileText> = {
   Document: FileText,
   Article: Newspaper,
   Knowledge: BookOpen,
+  Summary: BookOpenCheck,
 }
 
-const suggestions = ['BACnet', 'chiller', 'alarm', 'energy', 'commissioning', 'certificates']
+const suggestions = [
+  'BACnet',
+  'chiller',
+  'mini split',
+  'alarm',
+  'energy',
+  'commissioning',
+  'certificates',
+]
 
 export function SearchDialog({ open, onClose }: SearchDialogProps) {
   const { content, source } = useContent()
@@ -41,8 +55,30 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
+  const [libraryEntries, setLibraryEntries] = useState<SearchEntry[]>([])
 
-  const index = useMemo(() => buildSearchIndex(content), [content])
+  // The 366 AircondLounge summaries live in their own chunk; fetch the compact
+  // search index the first time the dialog opens.
+  useEffect(() => {
+    if (!open || libraryEntries.length > 0) return
+    let cancelled = false
+    import('../../data/aircondloungeSearch')
+      .then((module) => {
+        if (cancelled) return
+        setLibraryEntries(aircondloungeSearchEntries(module.aircondloungeSearchIndex))
+      })
+      .catch(() => {
+        // Global search still works without the optional summary index.
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [open, libraryEntries.length])
+
+  const index = useMemo(
+    () => [...buildSearchIndex(content), ...libraryEntries],
+    [content, libraryEntries],
+  )
   const results = useMemo(() => searchEntries(index, query), [index, query])
 
   useEffect(() => {
@@ -158,7 +194,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
                   </div>
                   <p className="mt-5 text-xs leading-5 text-muted/80">
                     {index.length} indexed items · research, publications, academic documents,
-                    articles and technical knowledge
+                    articles, technical knowledge and summarized HVAC guides
                     {source === 'supabase' ? ' · live content' : ''}.
                   </p>
                 </div>

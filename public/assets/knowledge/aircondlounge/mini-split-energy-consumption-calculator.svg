@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Mini Split Energy Consumption — AircondLounge summary cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#201b16"/>
+      <stop offset="0.55" stop-color="#1a1612"/>
+      <stop offset="1" stop-color="#14110e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.2" r="0.7">
+      <stop offset="0" stop-color="#e85d3d" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#e85d3d" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#f4efe6" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <text x="72" y="168" fill="#e85d3d" font-size="17" font-weight="700" letter-spacing="3.4">AIRCONDLOUNGE · CALCULATOR</text>
+    <text x="72" y="268" fill="#f4efe6" font-family="Georgia, Times New Roman, serif" font-size="56" font-weight="700" letter-spacing="-1.2">Mini Split Energy</text>
+    <text x="72" y="332" fill="#f4efe6" font-family="Georgia, Times New Roman, serif" font-size="56" font-weight="700" letter-spacing="-1.2">Consumption</text>
+    <rect x="72" y="374" width="72" height="4" rx="2" fill="#e85d3d"/>
+    <text x="72" y="426" fill="#b9ada0" font-size="22">Concise summary · Key points · Source link</text>
+    <text x="72" y="470" fill="#8e8275" font-size="18">AircondLounge guide by Yu Chang Zhen</text>
+    <text x="72" y="530" fill="#f0c36a" font-size="15" font-weight="600" letter-spacing="2.6">AIRCONDLOUNGE SUMMARY LIBRARY</text>
+  </g>
+  <g transform="translate(610 112)">
+    <rect x="0" y="0" width="520" height="452" rx="26" fill="#211c17" fill-opacity="0.92" stroke="#3b332a" stroke-width="2"/>
+    <rect x="66" y="70" width="220" height="102" rx="16" fill="#f4efe6" fill-opacity="0.08" stroke="#4a4035" stroke-width="2"/>
+    <rect x="86" y="104" width="180" height="18" rx="9" fill="#181410"/>
+    <path d="M98 122H254" stroke="#f4efe6" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+    <path d="M112 145C142 154 184 154 228 145" fill="none" stroke="#e85d3d" stroke-opacity="0.65" stroke-width="3"/>
+    <path d="M318 82L288 144H326L296 210H378L346 144H386Z" fill="#f0c36a"/>
+    <text x="70" y="232" fill="#8e8275" font-size="15" letter-spacing="2">ANNUAL ENERGY USE</text>
+    <g>
+      <rect x="70" y="356" width="42" height="36" rx="6" fill="#4a4035"/>
+      <rect x="130" y="322" width="42" height="70" rx="6" fill="#7a5d3a"/>
+      <rect x="190" y="278" width="42" height="114" rx="6" fill="#e85d3d"/>
+      <rect x="250" y="306" width="42" height="86" rx="6" fill="#f0c36a"/>
+      <rect x="310" y="246" width="42" height="146" rx="6" fill="#7dd3fc"/>
+      <rect x="370" y="292" width="42" height="100" rx="6" fill="#b9ada0"/>
+    </g>
+    <path d="M70 392H446" stroke="#f4efe6" stroke-opacity="0.4" stroke-width="2"/>
+    <text x="70" y="426" fill="#b9ada0" font-size="16">Daily · Monthly · Yearly cost</text>
+  </g>
+</svg>

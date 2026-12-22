@@ -1,4 +1,5 @@
 import type { ContentCollections, SearchEntry, SearchResultType } from '../types'
+import type { AircondloungeSearchEntry } from '../data/aircondloungeSearch'
 import { hvacActuatorsGuideArticle } from '../data/knowledge'
 
 const weights: Record<SearchResultType, number> = {
@@ -7,6 +8,7 @@ const weights: Record<SearchResultType, number> = {
   Document: 2,
   Article: 3,
   Knowledge: 4,
+  Summary: 2,
 }
 
 export function buildSearchIndex(content: ContentCollections): SearchEntry[] {
@@ -87,13 +89,31 @@ export function buildSearchIndex(content: ContentCollections): SearchEntry[] {
   return entries
 }
 
+/**
+ * Converts the lazily loaded AircondLounge summary index into site-wide search
+ * entries. Kept separate so the summary data is only fetched when search opens.
+ */
+export function aircondloungeSearchEntries(
+  entries: AircondloungeSearchEntry[],
+): SearchEntry[] {
+  return entries.map((entry) => ({
+    id: `aircondlounge-${entry.slug}`,
+    type: 'Summary',
+    title: entry.title,
+    description: entry.summary,
+    path: `/knowledge-hub/aircondlounge/${entry.slug}`,
+    meta: `AircondLounge summary · ${entry.category} · ${entry.readingTime}`,
+    keywords: [entry.category, entry.level, ...entry.tags, entry.summary].join(' '),
+  }))
+}
+
 export function searchEntries(entries: SearchEntry[], query: string): SearchEntry[] {
   const normalized = query.trim().toLowerCase()
   if (normalized.length < 2) return []
 
   const tokens = normalized.split(/\s+/).filter(Boolean)
 
-  return entries
+  const sorted = entries
     .map((entry) => {
       const title = entry.title.toLowerCase()
       const description = entry.description.toLowerCase()
@@ -113,6 +133,25 @@ export function searchEntries(entries: SearchEntry[], query: string): SearchEntr
     })
     .filter((item): item is { entry: SearchEntry; score: number } => item !== null)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 12)
-    .map((item) => item.entry)
+
+  // Keep the 366 summary entries from crowding out the portfolio's own
+  // research, publications, articles and knowledge pages.
+  const results: SearchEntry[] = []
+  const deferredSummaries: SearchEntry[] = []
+  let summaryCount = 0
+  for (const item of sorted) {
+    if (item.entry.type === 'Summary') {
+      if (summaryCount >= 6) {
+        deferredSummaries.push(item.entry)
+        continue
+      }
+      summaryCount += 1
+    }
+    results.push(item.entry)
+    if (results.length >= 12) break
+  }
+  if (results.length < 12) {
+    results.push(...deferredSummaries.slice(0, 12 - results.length))
+  }
+  return results
 }

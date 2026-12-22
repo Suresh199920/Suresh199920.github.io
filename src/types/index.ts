@@ -211,6 +211,7 @@ export type SearchResultType =
   | 'Document'
   | 'Article'
   | 'Knowledge'
+  | 'Summary'
 
 export interface SearchEntry {
   id: string

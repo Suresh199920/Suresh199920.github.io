@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { ImageOff } from 'lucide-react'
 import { cn } from '../../lib/utils'
 
@@ -10,6 +10,8 @@ interface SmartImageProps {
   eager?: boolean
   sizes?: string
   fallbackLabel?: string
+  /** Optional local artwork used if the primary source fails to load. */
+  fallbackSrc?: string
   fit?: 'cover' | 'contain'
 }
 
@@ -25,25 +27,44 @@ export function SmartImage({
   eager = false,
   sizes,
   fallbackLabel = 'Image unavailable',
+  fallbackSrc,
   fit = 'cover',
 }: SmartImageProps) {
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+  // Track load/failure per source so a new `src` starts fresh without an effect.
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null)
+  const [primaryFailedFor, setPrimaryFailedFor] = useState<string | null>(null)
+  const [fallbackFailedFor, setFallbackFailedFor] = useState<string | null>(null)
 
-  useEffect(() => {
-    setStatus('loading')
-  }, [src])
+  const usingFallback = primaryFailedFor === src && Boolean(fallbackSrc)
+  const effectiveSrc = usingFallback && fallbackSrc ? fallbackSrc : src
+  const failed = usingFallback
+    ? fallbackFailedFor === src
+    : !fallbackSrc && primaryFailedFor === src
+  const status: 'loading' | 'ready' | 'error' = failed
+    ? 'error'
+    : loadedSrc === effectiveSrc
+      ? 'ready'
+      : 'loading'
+
+  const handleError = () => {
+    if (effectiveSrc === src) {
+      setPrimaryFailedFor(src)
+      return
+    }
+    setFallbackFailedFor(src)
+  }
 
   return (
     <div className={cn('relative overflow-hidden bg-page/60', className)}>
       {status !== 'error' ? (
         <img
-          src={src}
+          src={effectiveSrc}
           alt={alt}
           sizes={sizes}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
-          onLoad={() => setStatus('ready')}
-          onError={() => setStatus('error')}
+          onLoad={() => setLoadedSrc(effectiveSrc)}
+          onError={handleError}
           className={cn(
             fit === 'contain'
               ? 'm-auto h-auto max-h-full w-auto max-w-full object-contain'

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { SOCIAL_ONLY } from './lib/appMode'
 import { ThemeProvider } from './context/ThemeProvider'
@@ -30,6 +31,27 @@ import { SocialLinksPage } from './admin/pages/SocialLinksPage'
 import { SecurityPage } from './admin/pages/SecurityPage'
 import { isLocalAdminMode } from './lib/localStudio'
 import { ResetPasswordPage } from './admin/ResetPasswordPage'
+
+const AircondloungeLibrary = lazy(() =>
+  import('./pages/AircondloungeLibrary').then((module) => ({
+    default: module.AircondloungeLibrary,
+  })),
+)
+const AircondloungeArticle = lazy(() =>
+  import('./pages/AircondloungeArticle').then((module) => ({
+    default: module.AircondloungeArticle,
+  })),
+)
+
+function LibraryRouteFallback() {
+  return (
+    <div className="shell py-24 text-center" role="status" aria-live="polite">
+      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted/70">
+        Loading the HVAC summary library…
+      </p>
+    </div>
+  )
+}
 
 export default function App() {
   return (
@@ -77,6 +99,22 @@ export default function App() {
                     <Route
                       path="knowledge-hub/types-of-actuators-in-hvac"
                       element={<HvacActuatorsGuide />}
+                    />
+                    <Route
+                      path="knowledge-hub/aircondlounge"
+                      element={
+                        <Suspense fallback={<LibraryRouteFallback />}>
+                          <AircondloungeLibrary />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="knowledge-hub/aircondlounge/:slug"
+                      element={
+                        <Suspense fallback={<LibraryRouteFallback />}>
+                          <AircondloungeArticle />
+                        </Suspense>
+                      }
                     />
                     <Route path="knowledge-hub/:slug" element={<ArticleDetail />} />
                     <Route path="contact" element={<Contact />} />

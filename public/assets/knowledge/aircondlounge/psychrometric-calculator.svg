@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Psychrometric Calculator — AircondLounge summary cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#201b16"/>
+      <stop offset="0.55" stop-color="#1a1612"/>
+      <stop offset="1" stop-color="#14110e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.2" r="0.7">
+      <stop offset="0" stop-color="#e85d3d" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#e85d3d" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#f4efe6" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <text x="72" y="168" fill="#e85d3d" font-size="17" font-weight="700" letter-spacing="3.4">AIRCONDLOUNGE · CALCULATOR</text>
+    <text x="72" y="268" fill="#f4efe6" font-family="Georgia, Times New Roman, serif" font-size="56" font-weight="700" letter-spacing="-1.2">Psychrometric</text>
+    <text x="72" y="332" fill="#f4efe6" font-family="Georgia, Times New Roman, serif" font-size="56" font-weight="700" letter-spacing="-1.2">Calculator</text>
+    <rect x="72" y="374" width="72" height="4" rx="2" fill="#e85d3d"/>
+    <text x="72" y="426" fill="#b9ada0" font-size="22">Concise summary · Key points · Source link</text>
+    <text x="72" y="470" fill="#8e8275" font-size="18">AircondLounge guide by Yu Chang Zhen</text>
+    <text x="72" y="530" fill="#f0c36a" font-size="15" font-weight="600" letter-spacing="2.6">AIRCONDLOUNGE SUMMARY LIBRARY</text>
+  </g>
+  <g transform="translate(610 112)">
+    <rect x="0" y="0" width="520" height="452" rx="26" fill="#211c17" fill-opacity="0.92" stroke="#3b332a" stroke-width="2"/>
+    <rect x="58" y="54" width="404" height="344" rx="18" fill="#181410" stroke="#3b332a" stroke-width="2"/>
+    <rect x="86" y="86" width="174" height="56" rx="10" fill="#2a231c" stroke="#4a4035" stroke-width="1.5"/>
+    <rect x="86" y="160" width="174" height="56" rx="10" fill="#2a231c" stroke="#4a4035" stroke-width="1.5"/>
+    <rect x="86" y="234" width="174" height="56" rx="10" fill="#2a231c" stroke="#4a4035" stroke-width="1.5"/>
+    <rect x="286" y="86" width="146" height="204" rx="14" fill="#e85d3d" fill-opacity="0.16" stroke="#e85d3d" stroke-width="2"/>
+    <text x="104" y="120" fill="#8e8275" font-size="14" letter-spacing="1.6">DRY-BULB</text>
+    <text x="188" y="123" fill="#f4efe6" font-size="24" font-weight="700">24°C</text>
+    <text x="104" y="194" fill="#8e8275" font-size="14" letter-spacing="1.6">REL. HUMIDITY</text>
+    <text x="216" y="197" fill="#f4efe6" font-size="24" font-weight="700">50%</text>
+    <text x="104" y="268" fill="#8e8275" font-size="14" letter-spacing="1.6">PRESSURE</text>
+    <text x="196" y="271" fill="#f4efe6" font-size="24" font-weight="700">101 kPa</text>
+    <text x="304" y="122" fill="#f0c36a" font-size="14" letter-spacing="1.8">DEW POINT</text>
+    <text x="304" y="164" fill="#f4efe6" font-size="34" font-weight="700">12.9°C</text>
+    <text x="304" y="216" fill="#f0c36a" font-size="14" letter-spacing="1.8">ENTHALPY</text>
+    <text x="304" y="258" fill="#f4efe6" font-size="34" font-weight="700">47.8 kJ</text>
+    <rect x="86" y="324" width="346" height="48" rx="10" fill="#f4efe6" fill-opacity="0.06" stroke="#4a4035" stroke-width="1.5"/>
+    <text x="108" y="355" fill="#b9ada0" font-size="17">Moist-air properties at a glance</text>
+    <circle cx="408" cy="348" r="8" fill="#e85d3d"/>
+  </g>
+</svg>
