@@ -1648,6 +1648,133 @@
 }
 
 /* ============================================================
+   SOURCE ARTICLE NOTES, VIDEO AND FURTHER-LEARNING LINKS
+   ============================================================ */
+.hvac-guide .overview-note {
+    margin: 0 0 24px;
+    padding: 14px 18px;
+    background: var(--blue-soft);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.hvac-guide .overview-note p {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-2);
+}
+
+.hvac-guide .video-card {
+    margin: 20px 0 4px;
+    background: var(--surface);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 4px 4px 0 rgba(16, 24, 32, 0.08);
+}
+
+.hvac-guide .video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #0B1821;
+}
+
+.hvac-guide .video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.hvac-guide .video-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px 14px 13px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.hvac-guide .video-caption strong { color: var(--ink); font-weight: 600; }
+
+.hvac-guide .video-caption a {
+    align-self: flex-start;
+    margin-top: 2px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+}
+
+.hvac-guide .video-caption a:hover { color: var(--ink); }
+
+.hvac-guide .source-links {
+    margin-top: 28px;
+    padding: 18px 22px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--navy-line);
+    border-radius: var(--radius);
+}
+
+.hvac-guide .source-links-label {
+    display: block;
+    margin-bottom: 11px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(242, 240, 233, 0.55);
+}
+
+.hvac-guide .source-links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 14px;
+}
+
+.hvac-guide .source-links-grid a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px;
+    border: 1px solid var(--navy-line);
+    border-radius: var(--radius);
+    font-size: 13px;
+    line-height: 1.45;
+    color: rgba(242, 240, 233, 0.9);
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.hvac-guide .source-links-grid a:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(233, 161, 0, 0.5);
+    color: #fff;
+}
+
+.hvac-guide .source-links-grid a span {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amber);
+}
+
+@media (max-width: 700px) {
+    .hvac-guide .source-links { padding: 16px; }
+    .hvac-guide .source-links-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
    PORTFOLIO INTEGRATION OVERRIDES
    The guide renders inside the main site layout below its fixed
    header, so the secondary guide nav sticks under it and section
