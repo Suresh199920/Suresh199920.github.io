@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { Hero } from '../components/home/Hero'
 import { AboutSection } from '../components/home/AboutSection'
+import { ServicesSection } from '../components/home/ServicesSection'
 import { PortfolioShowcase } from '../components/home/PortfolioShowcase'
 import { LaunchpadPreview } from '../components/home/LaunchpadPreview'
 import { ProfessionalPreview } from '../components/home/ProfessionalPreview'
@@ -11,13 +12,17 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { SITE_DESCRIPTION } from '../data/config'
 
 export function Home() {
-  useDocumentMeta(undefined, SITE_DESCRIPTION)
+  useDocumentMeta({
+    description: SITE_DESCRIPTION,
+    path: '/',
+  })
 
   return (
     <div className="pb-4">
       <Hero />
       <PortfolioShowcase />
       <AboutSection />
+      <ServicesSection />
       <LaunchpadPreview />
 
       <section className="shell pt-16 sm:pt-20" aria-labelledby="professional-spotlight">

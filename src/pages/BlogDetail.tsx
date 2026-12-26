@@ -27,7 +27,34 @@ export function BlogDetail() {
   const [copied, setCopied] = useState(false)
 
   const post = content.blog.find((item) => item.slug === slug)
-  useDocumentMeta(post?.title, post?.excerpt)
+  useDocumentMeta(
+    post
+      ? {
+          title: post.title,
+          description: post.excerpt,
+          path: `/social/blog/${post.slug}`,
+          image: post.cover,
+          type: 'article',
+          jsonLd: {
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: post.title,
+            description: post.excerpt,
+            image: `${window.location.origin}${post.cover}`,
+            datePublished: post.date,
+            inLanguage: 'en',
+            articleSection: post.category,
+            keywords: post.tags.join(', '),
+            author: { '@type': 'Person', name: profile.name, url: `${window.location.origin}/` },
+            mainEntityOfPage: `${window.location.origin}/social/blog/${post.slug}`,
+          },
+        }
+      : {
+          title: 'Article not found',
+          description: 'This article may have been moved or renamed.',
+          noindex: true,
+        },
+  )
 
   const more = post ? content.blog.filter((item) => item.slug !== post.slug).slice(0, 2) : []
 

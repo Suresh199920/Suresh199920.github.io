@@ -22,7 +22,6 @@ export interface Profile {
   bio: string[]
   location: string
   email: string
-  phone: string
   profileImage: string
   heroImage: string
   availability: string

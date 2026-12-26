@@ -5,7 +5,6 @@ import {
   Copy,
   Mail,
   MapPin,
-  Phone,
   Send,
 } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon } from '../components/common/BrandIcons'
@@ -19,7 +18,6 @@ import {
   CONTACT_EMAIL,
   CONTACT_LOCATION,
   CONTACT_MAP_URL,
-  CONTACT_PHONE,
   CONTACT_TIMEZONE,
   GITHUB_URL,
   LINKEDIN_URL,
@@ -127,29 +125,6 @@ export function Contact() {
                       <ArrowUpRight className="h-2.5 w-2.5" aria-hidden="true" />
                     </a>
                   </div>
-                </div>
-              </div>
-
-              <div className="glass flex items-start gap-3 rounded-2xl p-4">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-line/25 bg-page/40 text-violet">
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[9px] uppercase tracking-[0.16em] text-muted/60">Phone</p>
-                  <a
-                    href={`tel:${CONTACT_PHONE.replace(/\s+/g, '')}`}
-                    className="mt-1 block text-[12px] font-medium text-ink transition hover:text-accent"
-                  >
-                    {CONTACT_PHONE}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(CONTACT_PHONE, 'Phone number')}
-                    className="mt-1.5 inline-flex items-center gap-1 text-[9px] font-medium text-muted transition hover:text-accent"
-                  >
-                    <Copy className="h-2.5 w-2.5" aria-hidden="true" />
-                    Copy number
-                  </button>
                 </div>
               </div>
 

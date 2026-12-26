@@ -15,6 +15,7 @@ import { PageHeader } from '../components/common/PageHeader'
 import { SmartImage } from '../components/common/SmartImage'
 import { buttonStyles } from '../components/common/Button'
 import { KnowledgeLibrary } from '../components/knowledge/KnowledgeLibrary'
+import { LearningPaths } from '../components/knowledge/LearningPaths'
 import { useContent } from '../context/ContentProvider'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import {
@@ -29,6 +30,7 @@ import {
   aircondloungeStats,
 } from '../data/aircondloungeMeta'
 import { aircondloungeFallbackCover } from '../lib/aircondlounge'
+import { SITE_URL } from '../data/config'
 
 const topAircondloungeCategories = [...aircondloungeCategories]
   .sort((a, b) => b.count - a.count)
@@ -47,10 +49,23 @@ export function KnowledgeHub() {
     [content.knowledge],
   )
 
-  useDocumentMeta(
-    'Knowledge Hub',
-    'A technical knowledge library covering MEP, HVAC, BMS, building automation, fire protection, electrical systems and smart buildings.',
-  )
+  const knowledgeDescription =
+    'A technical knowledge library covering MEP, HVAC, BMS, building automation, fire protection, electrical systems and smart buildings, with guided learning paths and summarized AircondLounge guides.'
+
+  useDocumentMeta({
+    title: 'Knowledge Hub',
+    description: knowledgeDescription,
+    path: '/knowledge-hub',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Knowledge Hub — Eng. Sureshkumar',
+      description: knowledgeDescription,
+      url: `${SITE_URL}/knowledge-hub`,
+      isPartOf: { '@type': 'WebSite', name: 'Eng. Sureshkumar', url: `${SITE_URL}/` },
+      about: ['MEP engineering', 'HVAC systems', 'Building management systems', 'Building automation'],
+    },
+  })
 
   return (
     <div>
@@ -233,6 +248,8 @@ export function KnowledgeHub() {
             )
           })}
         </div>
+
+        <LearningPaths />
 
         <KnowledgeLibrary articles={articles} />
       </div>

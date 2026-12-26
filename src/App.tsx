@@ -8,33 +8,40 @@ import { SiteContentProvider } from './context/SiteContentProvider'
 import { ErrorBoundary } from './components/common/ErrorBoundary'
 import { Layout } from './components/layout/Layout'
 import { Home } from './pages/Home'
-import { Academic } from './pages/Academic'
-import { Social } from './pages/Social'
-import { Projects } from './pages/Projects'
-import { SectionPreviewPage } from './pages/SectionPreviewPage'
-import { Gallery } from './pages/Gallery'
-import { KnowledgeHub } from './pages/KnowledgeHub'
-import { HvacActuatorsGuide } from './pages/HvacActuatorsGuide'
-import { Contact } from './pages/Contact'
-import { ResearchDetail } from './pages/ResearchDetail'
-import { BlogDetail } from './pages/BlogDetail'
-import { ArticleDetail } from './pages/ArticleDetail'
-import { NotFound } from './pages/NotFound'
-import { AdminApp } from './admin/AdminApp'
-import { DashboardPage } from './admin/pages/DashboardPage'
-import { CollectionPage } from './admin/pages/CollectionPage'
-import { MessagesPage } from './admin/pages/MessagesPage'
-import { MediaPage } from './admin/pages/MediaPage'
-import { SettingsPage } from './admin/pages/SettingsPage'
-import { SiteContentPage } from './admin/pages/SiteContentPage'
-import { SocialLinksPage } from './admin/pages/SocialLinksPage'
-import { SecurityPage } from './admin/pages/SecurityPage'
 import { isLocalAdminMode } from './lib/localStudio'
-import { ResetPasswordPage } from './admin/ResetPasswordPage'
 
+const Academic = lazy(() => import('./pages/Academic').then((m) => ({ default: m.Academic })))
+const Social = lazy(() => import('./pages/Social').then((m) => ({ default: m.Social })))
+const Projects = lazy(() => import('./pages/Projects').then((m) => ({ default: m.Projects })))
+const SectionPreviewPage = lazy(() =>
+  import('./pages/SectionPreviewPage').then((m) => ({ default: m.SectionPreviewPage })),
+)
+const Gallery = lazy(() => import('./pages/Gallery').then((m) => ({ default: m.Gallery })))
+const KnowledgeHub = lazy(() =>
+  import('./pages/KnowledgeHub').then((m) => ({ default: m.KnowledgeHub })),
+)
+const HvacActuatorsGuide = lazy(() =>
+  import('./pages/HvacActuatorsGuide').then((m) => ({ default: m.HvacActuatorsGuide })),
+)
+const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })))
+const ResearchDetail = lazy(() =>
+  import('./pages/ResearchDetail').then((m) => ({ default: m.ResearchDetail })),
+)
+const BlogDetail = lazy(() =>
+  import('./pages/BlogDetail').then((m) => ({ default: m.BlogDetail })),
+)
+const ArticleDetail = lazy(() =>
+  import('./pages/ArticleDetail').then((m) => ({ default: m.ArticleDetail })),
+)
+const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })))
 const AircondloungeLibrary = lazy(() =>
   import('./pages/AircondloungeLibrary').then((module) => ({
     default: module.AircondloungeLibrary,
+  })),
+)
+const AircondloungeAbout = lazy(() =>
+  import('./pages/AircondloungeAbout').then((module) => ({
+    default: module.AircondloungeAbout,
   })),
 )
 const AircondloungeArticle = lazy(() =>
@@ -43,11 +50,50 @@ const AircondloungeArticle = lazy(() =>
   })),
 )
 
+const AdminApp = lazy(() => import('./admin/AdminApp').then((m) => ({ default: m.AdminApp })))
+const DashboardPage = lazy(() =>
+  import('./admin/pages/DashboardPage').then((m) => ({ default: m.DashboardPage })),
+)
+const CollectionPage = lazy(() =>
+  import('./admin/pages/CollectionPage').then((m) => ({ default: m.CollectionPage })),
+)
+const MessagesPage = lazy(() =>
+  import('./admin/pages/MessagesPage').then((m) => ({ default: m.MessagesPage })),
+)
+const MediaPage = lazy(() =>
+  import('./admin/pages/MediaPage').then((m) => ({ default: m.MediaPage })),
+)
+const SettingsPage = lazy(() =>
+  import('./admin/pages/SettingsPage').then((m) => ({ default: m.SettingsPage })),
+)
+const SiteContentPage = lazy(() =>
+  import('./admin/pages/SiteContentPage').then((m) => ({ default: m.SiteContentPage })),
+)
+const SocialLinksPage = lazy(() =>
+  import('./admin/pages/SocialLinksPage').then((m) => ({ default: m.SocialLinksPage })),
+)
+const SecurityPage = lazy(() =>
+  import('./admin/pages/SecurityPage').then((m) => ({ default: m.SecurityPage })),
+)
+const ResetPasswordPage = lazy(() =>
+  import('./admin/ResetPasswordPage').then((m) => ({ default: m.ResetPasswordPage })),
+)
+
 function LibraryRouteFallback() {
   return (
     <div className="shell py-24 text-center" role="status" aria-live="polite">
       <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted/70">
         Loading the HVAC summary library…
+      </p>
+    </div>
+  )
+}
+
+function AdminRouteFallback() {
+  return (
+    <div className="grid min-h-screen place-items-center bg-page" role="status" aria-live="polite">
+      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted/70">
+        Loading the content studio…
       </p>
     </div>
   )
@@ -62,8 +108,22 @@ export default function App() {
             <BrowserRouter>
               <ErrorBoundary>
                 <Routes>
-                  <Route path="admin/reset" element={<ResetPasswordPage />} />
-                  <Route path="admin" element={<AdminApp />}>
+                  <Route
+                    path="admin/reset"
+                    element={
+                      <Suspense fallback={<AdminRouteFallback />}>
+                        <ResetPasswordPage />
+                      </Suspense>
+                    }
+                  />
+                  <Route
+                    path="admin"
+                    element={
+                      <Suspense fallback={<AdminRouteFallback />}>
+                        <AdminApp />
+                      </Suspense>
+                    }
+                  >
                     <Route
                       index
                       element={
@@ -105,6 +165,14 @@ export default function App() {
                       element={
                         <Suspense fallback={<LibraryRouteFallback />}>
                           <AircondloungeLibrary />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="knowledge-hub/aircondlounge/about"
+                      element={
+                        <Suspense fallback={<LibraryRouteFallback />}>
+                          <AircondloungeAbout />
                         </Suspense>
                       }
                     />

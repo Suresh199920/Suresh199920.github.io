@@ -42,7 +42,33 @@ export function ResearchDetail() {
   const [copied, setCopied] = useState(false)
 
   const paper = content.research.find((item) => item.slug === slug)
-  useDocumentMeta(paper?.title, paper?.shortDescription)
+  useDocumentMeta(
+    paper
+      ? {
+          title: paper.title,
+          description: paper.shortDescription,
+          path: `/academic/research/${paper.slug}`,
+          image: paper.cover,
+          type: 'article',
+          jsonLd: {
+            '@context': 'https://schema.org',
+            '@type': 'ScholarlyArticle',
+            headline: paper.title,
+            description: paper.shortDescription,
+            image: `${window.location.origin}${paper.cover}`,
+            datePublished: paper.date,
+            inLanguage: 'en',
+            keywords: paper.keywords.join(', '),
+            author: { '@type': 'Person', name: profile.name, url: `${window.location.origin}/` },
+            mainEntityOfPage: `${window.location.origin}/academic/research/${paper.slug}`,
+          },
+        }
+      : {
+          title: 'Research not found',
+          description: 'This research entry may have been moved or renamed.',
+          noindex: true,
+        },
+  )
 
   const index = paper ? content.research.findIndex((item) => item.slug === paper.slug) : -1
   const previous = index > 0 ? content.research[index - 1] : null

@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUp, ArrowUpRight, ExternalLink, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, ArrowUp, ArrowUpRight, ExternalLink, Mail, MapPin } from 'lucide-react'
 import { footerNavigation } from '../../data/navigation'
 import {
   CONTACT_EMAIL,
   CONTACT_LOCATION,
   CONTACT_MAP_URL,
-  CONTACT_PHONE,
   SETUP_HINTS,
   SITE_YEAR,
 } from '../../data/config'
@@ -58,7 +57,7 @@ export function Footer() {
           <div className="lg:pb-1">
             <p className="max-w-md text-[13px] leading-7 text-[#f4efe6]/65">
               MEP and building-services roles, BMS and HVAC conversations, research
-              collaboration or a photography question — the line is open.
+              collaboration or a photography question — the inbox is open.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link to="/contact" className={buttonStyles('primary', 'md', 'btn-paper')}>
@@ -91,13 +90,6 @@ export function Footer() {
               >
                 <Mail className="h-3.5 w-3.5 text-[#e98d72]" aria-hidden="true" />
                 <span className="truncate">{CONTACT_EMAIL}</span>
-              </a>
-              <a
-                href={`tel:${CONTACT_PHONE.replace(/\s+/g, '')}`}
-                className="flex items-center gap-2.5 text-[#f4efe6]/75 transition hover:text-[#e98d72]"
-              >
-                <Phone className="h-3.5 w-3.5 text-[#e98d72]" aria-hidden="true" />
-                {CONTACT_PHONE}
               </a>
               <a
                 href={CONTACT_MAP_URL}

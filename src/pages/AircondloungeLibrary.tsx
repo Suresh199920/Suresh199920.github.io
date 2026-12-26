@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import {
   ArrowRight,
   ArrowUpRight,
+  Bookmark,
   BookOpen,
   CalendarDays,
   Clock3,
@@ -21,6 +22,7 @@ import { SmartImage } from '../components/common/SmartImage'
 import { EmptyState } from '../components/common/EmptyState'
 import { buttonStyles } from '../components/common/Button'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
+import { useLibraryBookmarks } from '../hooks/useLibraryBookmarks'
 import {
   AIRCONDLOUNGE_AUTHOR,
   AIRCONDLOUNGE_LAST_UPDATED,
@@ -30,6 +32,8 @@ import {
   aircondloungeStats,
 } from '../data/aircondloungeLibrary'
 import type { KnowledgeLevel } from '../types'
+import { SITE_URL } from '../data/config'
+import { cn } from '../lib/utils'
 import { aircondloungeFallbackCover } from '../lib/aircondlounge'
 
 type CategoryFilter = 'All' | string
@@ -63,11 +67,27 @@ export function AircondloungeLibrary() {
   })
   const [sort, setSort] = useState<SortMode>('newest')
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const [savedOnly, setSavedOnly] = useState(false)
+  const { bookmarks, count: bookmarkCount, isBookmarked, toggleBookmark } =
+    useLibraryBookmarks()
+  const bookmarkedSet = useMemo(() => new Set(bookmarks), [bookmarks])
 
-  useDocumentMeta(
-    'AircondLounge HVAC Library — Summarized Guides',
-    `Concise, categorized summaries of ${aircondloungeStats.total} AircondLounge HVAC guides by ${AIRCONDLOUNGE_AUTHOR}, organized across ${aircondloungeStats.categories} topics with links to every original article.`,
-  )
+  const libraryDescription = `Concise, categorized summaries of ${aircondloungeStats.total} AircondLounge HVAC guides by ${AIRCONDLOUNGE_AUTHOR}, organized across ${aircondloungeStats.categories} topics with links to every original article.`
+
+  useDocumentMeta({
+    title: 'AircondLounge HVAC Library — Summarized Guides',
+    description: libraryDescription,
+    path: '/knowledge-hub/aircondlounge',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'AircondLounge HVAC Library — Summarized Guides',
+      description: libraryDescription,
+      url: `${SITE_URL}/knowledge-hub/aircondlounge`,
+      isPartOf: { '@type': 'WebSite', name: 'Eng. Sureshkumar', url: `${SITE_URL}/` },
+      about: { '@type': 'Thing', name: 'HVAC engineering' },
+    },
+  })
 
   const counts = useMemo(() => {
     const map = new Map<string, number>()
@@ -86,6 +106,7 @@ export function AircondloungeLibrary() {
   const filtered = useMemo(() => {
     const tokens = normalizedQuery.split(/\s+/).filter(Boolean)
     const result = aircondloungeArticles.filter((article) => {
+      if (savedOnly && !bookmarkedSet.has(article.slug)) return false
       if (category !== 'All' && !article.categories.includes(category)) return false
       if (level !== 'All' && article.level !== level) return false
       if (tokens.length === 0) return true
@@ -109,10 +130,10 @@ export function AircondloungeLibrary() {
       if (sort === 'title') return a.title.localeCompare(b.title)
       return b.date.localeCompare(a.date)
     })
-  }, [category, level, normalizedQuery, sort])
+  }, [bookmarkedSet, category, level, normalizedQuery, savedOnly, sort])
 
   const visible = filtered.slice(0, visibleCount)
-  const isFiltering = category !== 'All' || level !== 'All' || query.trim().length > 0
+  const isFiltering = savedOnly || category !== 'All' || level !== 'All' || query.trim().length > 0
   const selectedCategory = aircondloungeCategories.find((item) => item.name === category)
 
   const chooseCategory = (next: CategoryFilter) => {
@@ -139,6 +160,7 @@ export function AircondloungeLibrary() {
     setQuery('')
     setCategory('All')
     setLevel('All')
+    setSavedOnly(false)
     setSort('newest')
     setVisibleCount(PAGE_SIZE)
   }
@@ -287,11 +309,18 @@ export function AircondloungeLibrary() {
                 <UserRound className="h-3 w-3" aria-hidden="true" />
                 Source author: {AIRCONDLOUNGE_AUTHOR}
               </div>
+              <Link
+                to="/knowledge-hub/aircondlounge/about"
+                className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-semibold text-accent hover:underline"
+              >
+                How this library is built
+                <ArrowRight className="h-3 w-3" aria-hidden="true" />
+              </Link>
               <a
                 href="https://aircondlounge.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-semibold text-accent hover:underline"
+                className="mt-2 flex items-center gap-1.5 text-[10px] font-semibold text-accent hover:underline"
               >
                 Visit {AIRCONDLOUNGE_SOURCE}
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -373,6 +402,25 @@ export function AircondloungeLibrary() {
                   {option}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setSavedOnly((value) => !value)
+                  setVisibleCount(PAGE_SIZE)
+                }}
+                aria-pressed={savedOnly}
+                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-medium transition ${
+                  savedOnly
+                    ? 'border-[#b07a1c]/60 bg-[#e0ad58]/15 text-ink'
+                    : 'border-line/25 text-muted hover:text-ink'
+                }`}
+              >
+                <Bookmark
+                  className={cn('h-2.5 w-2.5', savedOnly && 'fill-current text-[#b07a1c]')}
+                  aria-hidden="true"
+                />
+                Saved{bookmarkCount > 0 ? ` (${bookmarkCount})` : ''}
+              </button>
             </div>
 
             <div className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] uppercase tracking-[0.14em] text-muted/60">
@@ -390,9 +438,17 @@ export function AircondloungeLibrary() {
 
             {filtered.length === 0 ? (
               <EmptyState
-                icon={SearchX}
-                title="No summaries match"
-                description="Try a broader term such as “chiller”, “mini split” or “static pressure”, or clear the topic and level filters."
+                icon={savedOnly && bookmarkCount === 0 ? Bookmark : SearchX}
+                title={
+                  savedOnly && bookmarkCount === 0
+                    ? 'No saved summaries yet'
+                    : 'No summaries match'
+                }
+                description={
+                  savedOnly && bookmarkCount === 0
+                    ? 'Bookmark any summary with the bookmark button on its card, then come back here to pick up where you left off. Bookmarks stay in this browser only.'
+                    : 'Try a broader term such as “chiller”, “mini split” or “static pressure”, or clear the topic, level and saved filters.'
+                }
                 action={
                   <button
                     type="button"
@@ -409,8 +465,28 @@ export function AircondloungeLibrary() {
                   {visible.map((article) => (
                     <article
                       key={article.slug}
-                      className="group glass card-lift flex flex-col overflow-hidden rounded-[10px]"
+                      className="group glass card-lift relative flex flex-col overflow-hidden rounded-[10px]"
                     >
+                      <button
+                        type="button"
+                        onClick={() => toggleBookmark(article.slug)}
+                        aria-pressed={isBookmarked(article.slug)}
+                        aria-label={
+                          isBookmarked(article.slug)
+                            ? `Remove bookmark: ${article.title}`
+                            : `Bookmark summary: ${article.title}`
+                        }
+                        title={isBookmarked(article.slug) ? 'Remove bookmark' : 'Save for later'}
+                        className="absolute right-3 top-3 z-10 grid h-8 w-8 place-items-center rounded-full border border-[#f4efe6]/25 bg-[#1a1612]/70 text-[#f4efe6] backdrop-blur transition hover:border-[#f0c36a]/70 hover:text-[#f0c36a]"
+                      >
+                        <Bookmark
+                          className={cn(
+                            'h-3.5 w-3.5',
+                            isBookmarked(article.slug) && 'fill-current text-[#f0c36a]',
+                          )}
+                          aria-hidden="true"
+                        />
+                      </button>
                       <Link
                         to={`/knowledge-hub/aircondlounge/${article.slug}`}
                         className="relative block aspect-[16/9] overflow-hidden border-b border-line/15 bg-[#1a1612]"

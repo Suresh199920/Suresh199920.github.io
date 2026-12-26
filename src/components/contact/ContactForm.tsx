@@ -9,7 +9,7 @@ import {
 } from 'lucide-react'
 import type { ContactPayload } from '../../types'
 import { isEmail } from '../../lib/utils'
-import { sendContactMessage } from '../../services/contact'
+import { CONTACT_LIMITS, sendContactMessage } from '../../services/contact'
 import { isSupabaseConfigured } from '../../services/supabase'
 import { CONTACT_EMAIL } from '../../data/config'
 import { Button, buttonStyles } from '../common/Button'
@@ -29,19 +29,32 @@ const initial: ContactPayload = {
   message: '',
 }
 
+const MIN_FILL_TIME_MS = 2500
+
 function validate(values: ContactPayload): Errors {
   const errors: Errors = {}
-  if (values.fullName.trim().length < 2) {
+  const fullName = values.fullName.trim()
+  const email = values.email.trim()
+  const subject = values.subject.trim()
+  const message = values.message.trim()
+
+  if (fullName.length < 2) {
     errors.fullName = 'Please enter your full name.'
+  } else if (fullName.length > CONTACT_LIMITS.fullName) {
+    errors.fullName = `Please keep your name under ${CONTACT_LIMITS.fullName} characters.`
   }
-  if (!isEmail(values.email)) {
+  if (!isEmail(email) || email.length > CONTACT_LIMITS.email) {
     errors.email = 'Enter a valid email address, for example name@company.com.'
   }
-  if (values.subject.trim().length < 3) {
+  if (subject.length < 3) {
     errors.subject = 'Add a short subject (at least 3 characters).'
+  } else if (subject.length > CONTACT_LIMITS.subject) {
+    errors.subject = `Please keep the subject under ${CONTACT_LIMITS.subject} characters.`
   }
-  if (values.message.trim().length < 20) {
+  if (message.length < CONTACT_LIMITS.messageMin) {
     errors.message = 'Please write at least 20 characters so the message is actionable.'
+  } else if (message.length > CONTACT_LIMITS.message) {
+    errors.message = `Please keep the message under ${CONTACT_LIMITS.message} characters.`
   }
   return errors
 }
@@ -50,6 +63,10 @@ export function ContactForm() {
   const [values, setValues] = useState<ContactPayload>(initial)
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<Status>({ state: 'idle' })
+  // Hidden honeypot field; real visitors never see or fill it.
+  const [website, setWebsite] = useState('')
+  // Bots typically submit instantly; humans take a few seconds to write.
+  const [startedAt, setStartedAt] = useState(() => Date.now())
 
   const update = (field: keyof ContactPayload, value: string) => {
     setValues((current) => ({ ...current, [field]: value }))
@@ -61,6 +78,15 @@ export function ContactForm() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+
+    if (website.trim().length > 0 || Date.now() - startedAt < MIN_FILL_TIME_MS) {
+      setStatus({
+        state: 'error',
+        message: 'Please take a moment to review your message, then try sending again.',
+      })
+      return
+    }
+
     const nextErrors = validate(values)
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) {
@@ -81,6 +107,8 @@ export function ContactForm() {
         mode: result.mode,
       })
       setValues(initial)
+      setWebsite('')
+      setStartedAt(Date.now())
 
       if (result.mode === 'mailto') {
         window.setTimeout(() => {
@@ -122,7 +150,22 @@ export function ContactForm() {
         </div>
       ) : null}
 
-      <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
+      <form onSubmit={handleSubmit} noValidate className="relative mt-5 space-y-4">
+        <div
+          className="pointer-events-none absolute -left-[9999px] top-auto h-px w-px overflow-hidden opacity-0"
+          aria-hidden="true"
+        >
+          <label htmlFor="contact-website">Leave this field empty</label>
+          <input
+            id="contact-website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(event) => setWebsite(event.target.value)}
+          />
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label
@@ -138,6 +181,7 @@ export function ContactForm() {
               autoComplete="name"
               value={values.fullName}
               onChange={(event) => update('fullName', event.target.value)}
+              maxLength={CONTACT_LIMITS.fullName}
               aria-invalid={Boolean(errors.fullName)}
               aria-describedby={errors.fullName ? 'error-fullName' : undefined}
               placeholder="Your name"
@@ -164,6 +208,7 @@ export function ContactForm() {
               autoComplete="email"
               value={values.email}
               onChange={(event) => update('email', event.target.value)}
+              maxLength={CONTACT_LIMITS.email}
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? 'error-email' : undefined}
               placeholder="name@company.com"
@@ -190,6 +235,7 @@ export function ContactForm() {
             type="text"
             value={values.subject}
             onChange={(event) => update('subject', event.target.value)}
+            maxLength={CONTACT_LIMITS.subject}
             aria-invalid={Boolean(errors.subject)}
             aria-describedby={errors.subject ? 'error-subject' : undefined}
             placeholder="What is this about?"
@@ -210,7 +256,9 @@ export function ContactForm() {
             >
               Message <span className="text-magenta">*</span>
             </label>
-            <span className="text-[9px] text-muted/50">{values.message.length} chars</span>
+            <span className="text-[9px] text-muted/50">
+              {values.message.length} / {CONTACT_LIMITS.message} chars
+            </span>
           </div>
           <textarea
             id="contact-message"
@@ -218,6 +266,7 @@ export function ContactForm() {
             rows={5}
             value={values.message}
             onChange={(event) => update('message', event.target.value)}
+            maxLength={CONTACT_LIMITS.message}
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? 'error-message' : undefined}
             placeholder="Tell me about the opportunity, research topic or question…"

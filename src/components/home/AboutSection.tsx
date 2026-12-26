@@ -29,7 +29,7 @@ const CURRENT = [
     ink: 'rgb(var(--accent))',
     soft: 'rgba(var(--accent) / 0.16)',
     title: 'BMS & ELV Engineer',
-    meta: 'Awtad · Riyadh, Saudi Arabia',
+    meta: 'Riyadh, Saudi Arabia',
     note: 'Johnson Controls Metasys / FX · BMS & ELV systems',
   },
   {

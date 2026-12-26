@@ -177,9 +177,8 @@ The Social page groups recent uploads by channel using `channelId`. Real video U
 
 Real public details are already configured in `src/data/config.ts`:
 
-- `CONTACT_EMAIL` — `k.sureshkumar199920@gmail.com`
-- `CONTACT_PHONE` — `+966 57 857 5624`
-- LinkedIn and GitHub — verified profile URLs
+- `CONTACT_EMAIL` - `k.sureshkumar199920@gmail.com`
+- LinkedIn and GitHub - verified profile URLs
 - Location — Riyadh, Saudi Arabia
 
 ---

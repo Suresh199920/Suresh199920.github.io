@@ -12,10 +12,28 @@ import '../styles/hvac-actuators.css'
 export function HvacActuatorsGuide() {
   const rootRef = useRef<HTMLDivElement>(null)
 
-  useDocumentMeta(
-    '4 Types of Actuators in HVAC (Damper & Valve)',
-    'A field guide to spring return on/off, air volume modulating, chilled water on/off and PIBCV modulating actuators — diagrams, equipment photos, applications and a comparison table.',
-  )
+  useDocumentMeta({
+    title: '4 Types of Actuators in HVAC (Damper & Valve)',
+    description:
+      'A field guide to spring return on/off, air volume modulating, chilled water on/off and PIBCV modulating actuators — diagrams, equipment photos, applications and a comparison table.',
+    path: '/knowledge-hub/types-of-actuators-in-hvac',
+    image: '/assets/knowledge/hvac-actuators/Types-of-Actuators-in-HVAC.jpg',
+    type: 'article',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: '4 Types of Actuators in HVAC (Damper & Valve)',
+      description:
+        'A field guide to HVAC damper and valve actuators: spring return on/off, air volume modulating, chilled water on/off and PIBCV modulating.',
+      image:
+        'https://suresh199920.github.io/assets/knowledge/hvac-actuators/Types-of-Actuators-in-HVAC.jpg',
+      datePublished: '2024-03-26',
+      inLanguage: 'en',
+      author: { '@type': 'Person', name: 'Eng. Sureshkumar', url: 'https://suresh199920.github.io/' },
+      mainEntityOfPage:
+        'https://suresh199920.github.io/knowledge-hub/types-of-actuators-in-hvac',
+    },
+  })
 
   useEffect(() => {
     const root = rootRef.current

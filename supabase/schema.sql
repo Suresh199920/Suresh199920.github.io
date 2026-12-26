@@ -180,6 +180,66 @@ create table if not exists public.contact_messages (
 create index if not exists contact_messages_created_at_idx
   on public.contact_messages (created_at desc);
 
+create index if not exists contact_messages_email_created_idx
+  on public.contact_messages (lower(email), created_at desc);
+
+-- Server-side hardening for the public contact form: trim inputs, force new
+-- rows to unread, validate the email shape, and throttle repeat submissions
+-- from the same address. Runs as security definer so anonymous callers can
+-- insert through the RLS policy without being able to read other rows.
+create or replace function public.sanitize_contact_message()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  recent_count integer;
+begin
+  new.full_name := trim(coalesce(new.full_name, ''));
+  new.email := lower(trim(coalesce(new.email, '')));
+  new.subject := trim(coalesce(new.subject, ''));
+  new.message := trim(coalesce(new.message, ''));
+  new.is_read := false;
+
+  if char_length(new.full_name) not between 2 and 120 then
+    raise exception 'Name must be between 2 and 120 characters';
+  end if;
+  if char_length(new.email) not between 5 and 254 then
+    raise exception 'Email must be between 5 and 254 characters';
+  end if;
+  if new.email !~* '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$' then
+    raise exception 'A valid email address is required';
+  end if;
+  if char_length(new.subject) not between 2 and 160 then
+    raise exception 'Subject must be between 2 and 160 characters';
+  end if;
+  if char_length(new.message) not between 10 and 5000 then
+    raise exception 'Message must be between 10 and 5000 characters';
+  end if;
+
+  select count(*)
+  into recent_count
+  from public.contact_messages
+  where lower(email) = new.email
+    and created_at > now() - interval '10 minutes';
+
+  if recent_count >= 3 then
+    raise exception 'Too many messages from this email address. Please try again later.';
+  end if;
+
+  return new;
+end;
+$$;
+
+revoke all on function public.sanitize_contact_message() from public;
+grant execute on function public.sanitize_contact_message() to anon, authenticated, service_role;
+
+drop trigger if exists sanitize_contact_message on public.contact_messages;
+create trigger sanitize_contact_message
+  before insert on public.contact_messages
+  for each row execute function public.sanitize_contact_message();
+
 -- ---------------------------------------------------------------------------
 -- Keep updated_at current
 -- ---------------------------------------------------------------------------
@@ -257,10 +317,12 @@ drop policy if exists "Public can submit contact messages" on public.contact_mes
 create policy "Public can submit contact messages" on public.contact_messages
   for insert to anon, authenticated
   with check (
-    char_length(full_name) between 2 and 120
-    and char_length(email) between 5 and 254
-    and char_length(subject) between 2 and 160
-    and char_length(message) between 10 and 5000
+    is_read = false
+    and char_length(trim(full_name)) between 2 and 120
+    and char_length(trim(email)) between 5 and 254
+    and email ~* '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$'
+    and char_length(trim(subject)) between 2 and 160
+    and char_length(trim(message)) between 10 and 5000
   );
 
 -- Optional: allow signed-in dashboard staff to read messages.
@@ -323,6 +385,16 @@ create table if not exists public.admin_recovery_sessions (
 create index if not exists admin_recovery_sessions_expiry_idx
   on public.admin_recovery_sessions (expires_at);
 
+-- Failed recovery-code attempts, used to lock out brute-force guessing.
+create table if not exists public.admin_recovery_attempts (
+  id           bigint generated always as identity primary key,
+  user_id      uuid not null references auth.users (id) on delete cascade,
+  attempted_at timestamptz not null default now()
+);
+
+create index if not exists admin_recovery_attempts_user_idx
+  on public.admin_recovery_attempts (user_id, attempted_at desc);
+
 create table if not exists public.audit_logs (
   id         bigint generated always as identity primary key,
   user_id    uuid references auth.users (id) on delete set null,
@@ -337,6 +409,7 @@ create index if not exists audit_logs_created_at_idx
 
 alter table public.admin_recovery_codes    enable row level security;
 alter table public.admin_recovery_sessions enable row level security;
+alter table public.admin_recovery_attempts enable row level security;
 alter table public.audit_logs              enable row level security;
 
 -- No direct browser access to recovery material. The functions below are the
@@ -464,6 +537,7 @@ begin
   end if;
 
   delete from public.admin_recovery_codes where user_id = auth.uid();
+  delete from public.admin_recovery_attempts where user_id = auth.uid();
 
   insert into public.admin_recovery_codes (user_id, code_hash)
   select auth.uid(), encode(digest(upper(trim(code)), 'sha256'), 'hex')
@@ -489,6 +563,7 @@ as $$
 declare
   target public.admin_recovery_codes%rowtype;
   sid text := auth.jwt() ->> 'session_id';
+  failed_attempts integer;
 begin
   if auth.uid() is null then
     raise exception 'Not signed in';
@@ -498,6 +573,22 @@ begin
   end if;
   if not public.is_admin() then
     raise exception 'Not an administrator';
+  end if;
+
+  -- Lock out guessing after 5 failed codes within 15 minutes for this admin.
+  delete from public.admin_recovery_attempts
+  where user_id = auth.uid()
+    and attempted_at < now() - interval '1 day';
+
+  select count(*)
+  into failed_attempts
+  from public.admin_recovery_attempts
+  where user_id = auth.uid()
+    and attempted_at > now() - interval '15 minutes';
+
+  if failed_attempts >= 5 then
+    perform public.log_audit('recovery_code_locked', '{}'::jsonb);
+    raise exception 'Too many failed recovery attempts. Try again in 15 minutes.';
   end if;
 
   select *
@@ -511,6 +602,7 @@ begin
   for update;
 
   if not found then
+    insert into public.admin_recovery_attempts (user_id) values (auth.uid());
     perform public.log_audit('recovery_code_failed', '{}'::jsonb);
     return false;
   end if;
@@ -518,6 +610,8 @@ begin
   update public.admin_recovery_codes
   set used_at = now()
   where id = target.id;
+
+  delete from public.admin_recovery_attempts where user_id = auth.uid();
 
   insert into public.admin_recovery_sessions (session_id, user_id, expires_at)
   values (sid, auth.uid(), now() + interval '1 hour')

@@ -118,6 +118,8 @@ export function BrowserPreview({ section, source, accentHex }: BrowserPreviewPro
                   src={source.src}
                   title={`${title} website preview`}
                   className="h-full w-full border-0 bg-white"
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+                  loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   onLoad={() => setLoaded(true)}
                 />

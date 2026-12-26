@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
   ExternalLink,
@@ -202,7 +202,19 @@ export function AdminShell() {
         </header>
 
         <main className="mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          <Outlet />
+          <Suspense
+            fallback={
+              <p
+                role="status"
+                aria-live="polite"
+                className="py-16 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-muted/70"
+              >
+                Loading admin page…
+              </p>
+            }
+          >
+            <Outlet />
+          </Suspense>
         </main>
       </div>
 

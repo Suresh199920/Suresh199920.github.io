@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { Outlet, useSearchParams } from 'react-router-dom'
 import { Header } from './Header'
 import { Footer } from './Footer'
@@ -5,6 +6,16 @@ import { SkipLink } from '../common/SkipLink'
 import { ScrollToTop } from '../common/ScrollToTop'
 import { ScrollProgress } from '../common/ScrollProgress'
 import { usePointerSpotlight } from '../../hooks/usePointerSpotlight'
+
+function PageFallback() {
+  return (
+    <div className="shell py-24 text-center" role="status" aria-live="polite">
+      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted/70">
+        Loading page…
+      </p>
+    </div>
+  )
+}
 
 export function Layout() {
   const [params] = useSearchParams()
@@ -21,7 +32,9 @@ export function Layout() {
       <div className="min-h-screen bg-page">
         <ScrollToTop />
         <main id="main-content" className="min-h-screen">
-          <Outlet />
+          <Suspense fallback={<PageFallback />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     )
@@ -34,7 +47,9 @@ export function Layout() {
       <ScrollProgress />
       <Header />
       <main id="main-content" className="flex-1 pt-[82px]">
-        <Outlet />
+        <Suspense fallback={<PageFallback />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </div>

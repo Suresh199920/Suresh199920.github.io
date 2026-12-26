@@ -80,6 +80,8 @@ export function PdfViewer({ url, title, description, unavailableNote }: PdfViewe
       <iframe
         src={`${url}#view=FitH`}
         title={`${title} PDF preview`}
+        loading="lazy"
+        referrerPolicy="no-referrer"
         onLoad={() => setLoaded(true)}
         className={loaded ? 'h-[420px] w-full bg-white' : 'hidden'}
       />

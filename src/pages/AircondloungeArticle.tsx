@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Bookmark,
   BookOpen,
   CalendarDays,
   Clock3,
@@ -21,6 +22,7 @@ import { SmartImage } from '../components/common/SmartImage'
 import { EmptyState } from '../components/common/EmptyState'
 import { buttonStyles } from '../components/common/Button'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
+import { useLibraryBookmarks } from '../hooks/useLibraryBookmarks'
 import {
   AIRCONDLOUNGE_AUTHOR,
   AIRCONDLOUNGE_SOURCE,
@@ -28,18 +30,58 @@ import {
   aircondloungeCategories,
 } from '../data/aircondloungeLibrary'
 import { aircondloungeFallbackCover } from '../lib/aircondlounge'
+import { SITE_URL } from '../data/config'
+import { cn } from '../lib/utils'
 
 const HVAC_GUIDE_SLUG = 'types-of-actuators-in-hvac'
 
 export function AircondloungeArticle() {
   const { slug } = useParams<{ slug: string }>()
   const article = aircondloungeArticles.find((item) => item.slug === slug)
+  const { isBookmarked, toggleBookmark } = useLibraryBookmarks()
 
+  // Summary detail pages stay noindex,follow: they are independent digests and
+  // should not compete with the original AircondLounge articles in search.
   useDocumentMeta(
-    article ? `${article.title} — Summary` : 'Summary not found',
-    article?.summary ??
-      'This AircondLounge summary may have been moved. Browse the full summarized library in the Knowledge Hub.',
+    article
+      ? {
+          title: `${article.title} — Summary`,
+          description: article.summary,
+          path: `/knowledge-hub/aircondlounge/${article.slug}`,
+          image: article.cover,
+          type: 'article',
+          noindex: true,
+          jsonLd: {
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: article.title,
+            description: article.summary,
+            image: article.cover.startsWith('http') ? article.cover : `${SITE_URL}${article.cover}`,
+            datePublished: article.date,
+            inLanguage: 'en',
+            author: { '@type': 'Person', name: AIRCONDLOUNGE_AUTHOR },
+            isBasedOn: article.sourceUrl,
+            publisher: { '@type': 'Organization', name: AIRCONDLOUNGE_SOURCE },
+            mainEntityOfPage: `${SITE_URL}/knowledge-hub/aircondlounge/${article.slug}`,
+          },
+        }
+      : {
+          title: 'Summary not found',
+          description:
+            'This AircondLounge summary may have been moved. Browse the full summarized library in the Knowledge Hub.',
+          noindex: true,
+        },
   )
+
+  const prevNext = useMemo(() => {
+    if (!article) return { newer: null, older: null }
+    const ordered = [...aircondloungeArticles].sort((a, b) => b.date.localeCompare(a.date))
+    const index = ordered.findIndex((item) => item.slug === article.slug)
+    return {
+      newer: index > 0 ? ordered[index - 1] : null,
+      older: index >= 0 && index < ordered.length - 1 ? ordered[index + 1] : null,
+    }
+  }, [article])
 
   const related = useMemo(() => {
     if (!article) return []
@@ -125,9 +167,31 @@ export function AircondloungeArticle() {
                   <Quote className="h-4 w-4 text-accent" aria-hidden="true" />
                   Summary
                 </h2>
-                <span className="rounded-full border border-line/25 bg-page/40 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.14em] text-muted/70">
-                  Independent digest
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full border border-line/25 bg-page/40 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.14em] text-muted/70">
+                    Independent digest
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => toggleBookmark(article.slug)}
+                    aria-pressed={isBookmarked(article.slug)}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[10px] font-semibold transition',
+                      isBookmarked(article.slug)
+                        ? 'border-[#b07a1c]/60 bg-[#e0ad58]/15 text-ink'
+                        : 'border-line/25 text-muted hover:border-accent/45 hover:text-ink',
+                    )}
+                  >
+                    <Bookmark
+                      className={cn(
+                        'h-3 w-3',
+                        isBookmarked(article.slug) && 'fill-current text-[#b07a1c]',
+                      )}
+                      aria-hidden="true"
+                    />
+                    {isBookmarked(article.slug) ? 'Saved' : 'Save summary'}
+                  </button>
+                </div>
               </div>
               <p className="mt-3 text-[14.5px] leading-7 text-ink/85">{article.summary}</p>
               <div className="mt-4 flex flex-wrap gap-1.5">
@@ -256,6 +320,41 @@ export function AircondloungeArticle() {
               </div>
             </div>
 
+            {(prevNext.newer || prevNext.older) ? (
+              <nav aria-label="More AircondLounge summaries" className="mt-8 grid gap-3 sm:grid-cols-2">
+                {prevNext.newer ? (
+                  <Link
+                    to={`/knowledge-hub/aircondlounge/${prevNext.newer.slug}`}
+                    className="group rounded-[10px] border border-line/20 bg-surface/45 p-4 transition hover:border-accent/45"
+                  >
+                    <span className="inline-flex items-center gap-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-muted/60">
+                      <ArrowLeft className="h-3 w-3" aria-hidden="true" />
+                      Newer summary
+                    </span>
+                    <span className="mt-1.5 block font-display text-[13px] font-semibold leading-5 text-ink transition group-hover:text-accent">
+                      {prevNext.newer.title}
+                    </span>
+                  </Link>
+                ) : (
+                  <span className="hidden sm:block" aria-hidden="true" />
+                )}
+                {prevNext.older ? (
+                  <Link
+                    to={`/knowledge-hub/aircondlounge/${prevNext.older.slug}`}
+                    className="group rounded-[10px] border border-line/20 bg-surface/45 p-4 text-right transition hover:border-accent/45"
+                  >
+                    <span className="inline-flex items-center gap-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-muted/60">
+                      Older summary
+                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                    <span className="mt-1.5 block font-display text-[13px] font-semibold leading-5 text-ink transition group-hover:text-accent">
+                      {prevNext.older.title}
+                    </span>
+                  </Link>
+                ) : null}
+              </nav>
+            ) : null}
+
             <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line/20 pt-6">
               <Link to="/knowledge-hub/aircondlounge" className={buttonStyles('ghost', 'md')}>
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -364,13 +463,22 @@ export function AircondloungeArticle() {
                 source library. All original articles and images remain the work of{' '}
                 {AIRCONDLOUNGE_AUTHOR} at {AIRCONDLOUNGE_SOURCE}.
               </p>
-              <Link
-                to="/knowledge-hub/aircondlounge"
-                className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-semibold text-accent hover:underline"
-              >
-                Browse all summaries
-                <ArrowRight className="h-3 w-3" aria-hidden="true" />
-              </Link>
+              <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1.5">
+                <Link
+                  to="/knowledge-hub/aircondlounge"
+                  className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-accent hover:underline"
+                >
+                  Browse all summaries
+                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/knowledge-hub/aircondlounge/about"
+                  className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-accent hover:underline"
+                >
+                  How this library is built
+                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </aside>
         </div>

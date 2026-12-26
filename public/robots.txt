@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /admin/
 
-# Add your production sitemap URL here once the site is deployed.
+Sitemap: https://suresh199920.github.io/sitemap.xml

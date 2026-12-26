@@ -40,7 +40,7 @@ export function Logo({
         <span className="flex min-w-0 flex-col">
           <span
             className={cn(
-              'truncate font-display text-[17px] font-bold leading-none tracking-[-0.02em]',
+              'truncate font-display text-[16px] font-bold leading-none tracking-[-0.025em]',
               onDark ? 'text-[#f6f1e8]' : 'text-ink',
             )}
           >

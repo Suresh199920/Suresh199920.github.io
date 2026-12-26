@@ -83,6 +83,8 @@ export function Hero() {
           src={heroImage}
           alt=""
           aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
           onError={() => setHeroImageFailed(true)}
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] w-full object-cover object-[50%_38%] opacity-[0.16] [filter:grayscale(1)_sepia(0.45)_contrast(0.95)] [mask-image:linear-gradient(to_top,#000_0%,transparent_88%)]"
         />

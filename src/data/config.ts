@@ -108,13 +108,13 @@ export const YOUTUBE_CHANNEL_DESCRIPTION = YOUTUBE_CHANNELS.map(
 
 /** Contact. These are the engineer's real public contact details. */
 export const CONTACT_EMAIL = 'k.sureshkumar199920@gmail.com'
-export const CONTACT_PHONE = '+966 57 857 5624'
 export const CONTACT_LOCATION = 'Riyadh, Saudi Arabia'
 export const CONTACT_MAP_URL =
   'https://www.google.com/maps/search/?api=1&query=Riyadh%2C+Saudi+Arabia'
 export const CONTACT_TIMEZONE = 'Arabia Standard Time (GMT+3)'
 
 /** Site metadata. */
+export const SITE_URL = 'https://suresh199920.github.io'
 export const SITE_NAME = 'Eng. Sureshkumar'
 export const SITE_TITLE = 'Eng. Sureshkumar — Building Services Specialist'
 export const SITE_DESCRIPTION =

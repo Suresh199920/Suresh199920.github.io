@@ -9,6 +9,8 @@ interface SmartImageProps {
   imgClassName?: string
   eager?: boolean
   sizes?: string
+  width?: number
+  height?: number
   fallbackLabel?: string
   /** Optional local artwork used if the primary source fails to load. */
   fallbackSrc?: string
@@ -26,6 +28,8 @@ export function SmartImage({
   imgClassName,
   eager = false,
   sizes,
+  width,
+  height,
   fallbackLabel = 'Image unavailable',
   fallbackSrc,
   fit = 'cover',
@@ -61,7 +65,10 @@ export function SmartImage({
           src={effectiveSrc}
           alt={alt}
           sizes={sizes}
+          width={width}
+          height={height}
           loading={eager ? 'eager' : 'lazy'}
+          fetchPriority={eager ? 'high' : undefined}
           decoding="async"
           onLoad={() => setLoadedSrc(effectiveSrc)}
           onError={handleError}

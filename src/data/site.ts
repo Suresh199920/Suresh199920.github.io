@@ -41,7 +41,7 @@ export const previewSections: PreviewSection[] = [
       {
         title: 'Professional Experience',
         description:
-          'BMS & ELV Engineer at Awtad working with Johnson Controls Metasys/FX, with earlier BMS operations and MEP project experience in Saudi Arabia and Sri Lanka.',
+          'BMS & ELV Engineer in Riyadh working with Johnson Controls Metasys/FX, with earlier BMS operations and MEP project experience in Saudi Arabia and Sri Lanka.',
       },
       {
         title: 'Engineering Skills',

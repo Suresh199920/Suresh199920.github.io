@@ -23,6 +23,7 @@ import { useContent } from '../context/ContentProvider'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { useToast } from '../context/ToastProvider'
 import { profile } from '../data/profile'
+import { SITE_NAME, SITE_URL } from '../data/config'
 import { cn } from '../lib/utils'
 
 function slugifyHeading(value: string) {
@@ -39,7 +40,41 @@ export function ArticleDetail() {
   const [copied, setCopied] = useState(false)
 
   const article = content.knowledge.find((item) => item.slug === slug)
-  useDocumentMeta(article?.title, article?.excerpt)
+  useDocumentMeta(
+    article
+      ? {
+          title: article.title,
+          description: article.excerpt,
+          path: `/knowledge-hub/${article.slug}`,
+          image: article.cover,
+          type: 'article',
+          jsonLd: {
+            '@context': 'https://schema.org',
+            '@type': 'TechArticle',
+            headline: article.title,
+            description: article.excerpt,
+            image: `${SITE_URL}${article.cover.startsWith('/') ? '' : '/'}${article.cover}`,
+            datePublished: article.date,
+            dateModified: article.date,
+            inLanguage: 'en',
+            keywords: article.tags.join(', '),
+            articleSection: article.category,
+            author: {
+              '@type': 'Person',
+              name: profile.name,
+              url: `${SITE_URL}/`,
+            },
+            publisher: { '@type': 'Person', name: SITE_NAME, url: `${SITE_URL}/` },
+            mainEntityOfPage: `${SITE_URL}/knowledge-hub/${article.slug}`,
+          },
+        }
+      : {
+          title: 'Article not found',
+          description:
+            'This knowledge article may have been moved or renamed. Browse the Knowledge Hub to find the current version.',
+          noindex: true,
+        },
+  )
 
   const related = article
     ? article.related

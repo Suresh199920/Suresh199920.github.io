@@ -4,7 +4,11 @@ import { buttonStyles } from '../components/common/Button'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 
 export function NotFound() {
-  useDocumentMeta('Page not found', 'The page you were looking for does not exist.')
+  useDocumentMeta({
+    title: 'Page not found',
+    description: 'The page you were looking for does not exist. Use the navigation or search to find the right page.',
+    noindex: true,
+  })
 
   return (
     <div className="relative overflow-hidden">
