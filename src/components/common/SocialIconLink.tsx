@@ -64,11 +64,11 @@ export function SocialIconLink({
       <button
         type="button"
         className={classes}
-        aria-label={`${link.label} — not configured`}
-        title={`${link.label} is not configured`}
+        aria-label={`${link.label} — unavailable`}
+        title={`${link.label} is not available yet`}
         onClick={() =>
-          toast(link.setupHint ?? hints[link.id] ?? SETUP_HINTS.professional, {
-            title: `${link.label} not configured`,
+          toast(link.setupHint ?? hints[link.id] ?? 'This profile is not available yet.', {
+            title: `${link.label} unavailable`,
             tone: 'warning',
           })
         }

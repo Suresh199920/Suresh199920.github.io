@@ -127,13 +127,20 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
               Launch site
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
-          ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-line/30 bg-page/40 px-3 py-1.5 text-[11px] font-semibold text-muted/70">
-              Not published
-            </span>
-          )}
+          ) : project.repoUrl ? (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonStyles('primary', 'sm')}
+              aria-label={`View the source of ${project.name} on GitHub`}
+            >
+              <GitHubIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              View source
+            </a>
+          ) : null}
 
-          {project.repoUrl ? (
+          {project.url && project.repoUrl ? (
             <a
               href={project.repoUrl}
               target="_blank"

@@ -212,9 +212,7 @@ export function YouTubeChannel() {
               </div>
             ) : (
               <p className="mt-3 rounded-[8px] border border-line/20 bg-page/30 px-3 py-3 text-[11px] leading-5 text-muted">
-                No published uploads for this channel yet. Add them in{' '}
-                <code className="text-accent/70">/admin → Videos</code> and choose{' '}
-                <strong className="text-ink">{channel.name}</strong> as the channel.
+                No public uploads from this channel are listed here yet.
               </p>
             )}
           </div>

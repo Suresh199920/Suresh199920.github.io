@@ -136,5 +136,5 @@ export const SETUP_HINTS = {
   document:
     'This document has not been uploaded yet. Add the file under public/assets/documents/ and link it in src/data/academic.ts.',
   contact:
-    'Direct form delivery is not connected yet. Add Supabase credentials (VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY) to enable it — until then the form opens your email app.',
+    'Submitting opens your email app with the message ready to send. Add email delivery credentials to send directly from the form.',
 } as const

@@ -19,7 +19,9 @@ import { buttonStyles } from '../common/Button'
 export function Footer() {
   const { toast } = useToast()
   const { settings, social } = useSiteContent()
-  const activeSocial = social.filter((link) => link.enabled).map(toSocialLink)
+  const activeSocial = social
+    .filter((link) => link.enabled && isConfiguredUrl(link.url))
+    .map(toSocialLink)
 
   return (
     <footer className="relative mt-16 overflow-hidden bg-[#1a1612] text-[#f4efe6]">

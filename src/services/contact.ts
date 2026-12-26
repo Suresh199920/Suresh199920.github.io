@@ -123,7 +123,7 @@ export async function sendContactMessage(input: ContactPayload): Promise<Contact
   return {
     mode: 'mailto',
     message:
-      'Direct delivery is not connected yet, so your email app has been prepared with this message. Press Send there to deliver it.',
+      'Your email app has been opened with the message ready to send. Press Send there to deliver it.',
     mailtoUrl,
     gmailUrl,
   }

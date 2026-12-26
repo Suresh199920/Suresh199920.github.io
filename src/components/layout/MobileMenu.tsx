@@ -25,7 +25,9 @@ export function MobileMenu({ open, onClose, onOpenSearch, onNavigate }: MobileMe
   const ref = useModal<HTMLDivElement>(open, onClose)
   const { toast } = useToast()
   const { social } = useSiteContent()
-  const activeSocial = social.filter((link) => link.enabled).map(toSocialLink)
+  const activeSocial = social
+    .filter((link) => link.enabled && isConfiguredUrl(link.url))
+    .map(toSocialLink)
 
   if (typeof document === 'undefined') return null
 

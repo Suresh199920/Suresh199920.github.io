@@ -105,16 +105,16 @@ export const projects: WebProject[] = [
     tagline: 'Three separated spaces, one content studio',
     description:
       'The site you are reading: a professional dossier, an academic record and a social space, plus a searchable knowledge hub, a filterable gallery and a Supabase-backed admin studio.',
-    url: null,
-    repoUrl: null,
+    url: 'https://suresh199920.github.io/',
+    repoUrl: 'https://github.com/Suresh199920/Suresh199920.github.io',
     image: '/assets/projects/this-portfolio.jpg',
     kind: 'Website',
     field: 'Personal',
-    status: 'In development',
+    status: 'Live',
     stack: 'React · Vite · Tailwind · Supabase',
     tags: ['React', 'Vite', 'Supabase'],
     accent: 'cyan',
-    note: 'Running locally — publishing it is the next step.',
+    note: 'Live portfolio with a searchable Knowledge Hub, library and content studio.',
   },
 
   /* -------------------------------------------------------------- Web apps */
@@ -256,13 +256,17 @@ export function isProjectFilter(value: string): value is ProjectFilter {
   return (projectFilters as readonly string[]).includes(value)
 }
 
+/** Projects the public can actually open or inspect. Local-only prototypes stay internal. */
+export const publicProjects = projects.filter((project) => Boolean(project.url || project.repoUrl))
+
 export function projectsForFilter(filter: ProjectFilter): WebProject[] {
-  if (filter === 'All') return projects
+  if (filter === 'All') return publicProjects
   const kind = KIND_BY_FILTER[filter]
-  return projects.filter((project) => project.kind === kind)
+  return publicProjects.filter((project) => project.kind === kind)
 }
 
 export const countForFilter = (filter: ProjectFilter) => projectsForFilter(filter).length
 
-export const liveProjects = projects.filter((project) => project.status === 'Live')
-export const featuredProject = projects.find((project) => project.featured) ?? projects[0]
+export const liveProjects = publicProjects.filter((project) => project.status === 'Live')
+export const featuredProject =
+  publicProjects.find((project) => project.featured) ?? publicProjects[0]

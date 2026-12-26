@@ -21,8 +21,8 @@ import {
   featuredProject,
   liveProjects,
   projectFilters,
-  projects,
   projectsForFilter,
+  publicProjects,
   type ProjectFilter,
   type ProjectKind,
 } from '../data/projects'
@@ -79,7 +79,7 @@ export function Projects() {
             <span className="text-gradient">engineering tools</span>
           </>
         }
-        subtitle="Three separate kinds of work. Websites are public sites, web applications are interactive products, and tools are engineering utilities. Every live button opens a real deployment in a new tab; anything unpublished says so."
+        subtitle="Three kinds of work: public websites, interactive web applications and engineering tools. Every link opens a real, live site or public repository."
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Projects' }]}
         accent="cyan"
         variant="professional"
@@ -90,7 +90,7 @@ export function Projects() {
         </span>
         <span className="chip">
           <Layers className="h-3 w-3 text-violet" aria-hidden="true" />
-          {projects.length} projects
+          {publicProjects.length} projects
         </span>
         <span className="chip">
           <GitHubIcon className="h-3 w-3 text-magenta" aria-hidden="true" />
@@ -104,7 +104,7 @@ export function Projects() {
           Project categories
         </h2>
         <div className="grid gap-3 sm:grid-cols-3">
-          {KIND_META.map((meta, index) => {
+          {KIND_META.filter((meta) => countForFilter(meta.filter) > 0).map((meta, index) => {
             const Icon = meta.icon
             const count = countForFilter(meta.filter)
             const active = filter === meta.filter
@@ -260,11 +260,13 @@ export function Projects() {
         <SectionHeading
           eyebrow="Browse by kind"
           title={filter === 'All' ? 'All projects' : filter}
-          subtitle="Pick a kind above or use the filters. Nothing here is a mock link — live sites were checked, and unpublished work is labelled honestly."
+          subtitle="Pick a kind above or use the filters. Only launched sites and public repositories are listed — every button opens the real destination."
         />
 
         <div className="mb-6 flex flex-wrap gap-1.5" role="group" aria-label="Filter projects by kind">
-          {projectFilters.map((category) => {
+          {projectFilters
+            .filter((category) => category === 'All' || countForFilter(category) > 0)
+            .map((category) => {
             const active = filter === category
             return (
               <button
@@ -288,7 +290,7 @@ export function Projects() {
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {visible.map((project, index) => (
             <Reveal key={`${filter}-${project.id}`} delay={index * 0.04} className="h-full">
-              <ProjectCard project={project} index={projects.indexOf(project)} />
+              <ProjectCard project={project} index={publicProjects.indexOf(project)} />
             </Reveal>
           ))}
         </div>
@@ -309,11 +311,11 @@ export function Projects() {
             },
             {
               title: 'Verified links only',
-              text: 'Every live button points at a real, deployed site. Unpublished work says so instead of pretending.',
+              text: 'Every button points at a real, deployed site or a public GitHub repository.',
             },
             {
               title: 'Source in the open',
-              text: 'Public repositories are linked next to the project; local builds are labelled as such.',
+              text: 'Public repositories are linked next to the project so the implementation can be inspected.',
             },
           ].map((item, index) => (
             <div key={item.title} className="rounded-[8px] border border-line/15 bg-page/40 p-4">

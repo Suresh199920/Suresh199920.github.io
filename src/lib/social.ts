@@ -8,6 +8,6 @@ export function toSocialLink(link: SocialProfileLink): SocialLink {
     href: link.enabled ? link.url : null,
     icon: link.platform as SocialIcon,
     handle: link.handle,
-    setupHint: `${link.label} is not configured. Add the real URL in /admin → Social links.`,
+    setupHint: `${link.label} is not available yet.`,
   }
 }

@@ -135,7 +135,7 @@ export function ContactForm() {
           <h2 className="font-display text-xl font-bold text-ink">Start a conversation</h2>
         </div>
         <span className="hidden rounded-full border border-line/25 px-2.5 py-1 text-[9px] uppercase tracking-[0.12em] text-muted sm:block">
-          {isSupabaseConfigured ? 'Direct delivery' : 'Email fallback'}
+          {isSupabaseConfigured ? 'Direct message' : 'Email compose'}
         </span>
       </div>
 
@@ -143,9 +143,8 @@ export function ContactForm() {
         <div className="mt-4 flex items-start gap-2 rounded-xl border border-line/25 bg-page/30 px-3.5 py-3">
           <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
           <p className="text-[10px] leading-5 text-muted">
-            This form is not connected to an email service yet. Submitting opens your
-            email app with the message pre-filled — nothing is sent silently. To enable
-            direct delivery, configure Supabase (see the README).
+            Submitting opens your email app with the message ready to send. Press Send
+            there to deliver it — nothing is sent silently.
           </p>
         </div>
       ) : null}

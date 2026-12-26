@@ -159,7 +159,7 @@ export function Social() {
           <SectionHeading
             eyebrow="Stay in touch"
             title="Connect"
-            subtitle="Verified profiles and a direct route to email. No placeholder social accounts are used."
+            subtitle="Active channels, verified profiles and a direct route to email."
           />
           <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
             <SocialLinksPanel />

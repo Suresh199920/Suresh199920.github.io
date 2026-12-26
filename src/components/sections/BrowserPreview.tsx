@@ -32,7 +32,7 @@ export function BrowserPreview({ section, source, accentHex }: BrowserPreviewPro
   const [slow, setSlow] = useState(false)
 
   const title = section.pageTitle?.trim() || section.name
-  const displayUrl = source.fullUrl ?? 'Not configured'
+  const displayUrl = source.fullUrl ?? 'Preview unavailable'
 
   useEffect(() => {
     setLoaded(false)
@@ -180,15 +180,11 @@ export function BrowserPreview({ section, source, accentHex }: BrowserPreviewPro
                     <Globe2 className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h2 className="mt-4 font-display text-lg font-semibold text-[#f4efe6]">
-                    Website URL not configured
+                    Preview unavailable
                   </h2>
                   <p className="mt-2 text-[13px] leading-6 text-[#f4efe6]/60">
-                    An administrator can add the {section.name.toLowerCase()} website address
-                    in{' '}
-                    <code className="rounded bg-[#f4efe6]/10 px-1 text-[#f4efe6]/80">
-                      /admin → Site content
-                    </code>
-                    . Nothing is invented here.
+                    A live preview of this section is not available right now. Use the
+                    navigation links on this page to explore the rest of the portfolio.
                   </p>
                 </div>
               </div>
