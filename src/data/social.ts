@@ -7,9 +7,12 @@ import type {
 } from '../types'
 import {
   CONTACT_EMAIL,
+  FACEBOOK_URL,
   GITHUB_URL,
+  INSTAGRAM_URL,
   LINKEDIN_URL,
   PROFESSIONAL_PORTFOLIO_URL,
+  THREADS_URL,
   YOUTUBE_CHANNELS,
   YOUTUBE_CHANNEL_URL,
 } from './config'
@@ -608,18 +611,23 @@ export const socialLinks: SocialLink[] = [
   {
     id: 'instagram',
     label: 'Instagram',
-    href: null,
+    href: INSTAGRAM_URL,
     icon: 'instagram',
-    handle: '',
-    setupHint: 'Add VITE_INSTAGRAM_URL in .env or set in /admin → Social links.',
+    handle: '@suresh_1999_official',
   },
   {
     id: 'facebook',
     label: 'Facebook',
-    href: null,
+    href: FACEBOOK_URL,
     icon: 'facebook',
-    handle: '',
-    setupHint: 'Add VITE_FACEBOOK_URL in .env or set in /admin → Social links.',
+    handle: 'Suresh Suresh',
+  },
+  {
+    id: 'threads',
+    label: 'Threads',
+    href: THREADS_URL,
+    icon: 'threads',
+    handle: '@suresh_1999_official',
   },
   {
     id: 'x',

@@ -37,14 +37,19 @@ export const LINKEDIN_URL: string | null =
 export const GITHUB_URL: string | null = 'https://github.com/Suresh199920'
 
 /**
- * Additional social profiles. Left null on purpose — enter the real profile
- * URLs in /admin → Social links and publish them, or set the matching
- * VITE_*_URL environment variables. Never guess a handle or URL here.
+ * Additional social profiles. Instagram, Facebook and Threads default to
+ * Suresh's verified public profiles; the matching VITE_*_URL environment
+ * variables (or /admin → Social links) can override them. The remaining
+ * profiles stay null until real URLs exist — never guess a handle here.
  */
 export const INSTAGRAM_URL: string | null =
-  import.meta.env.VITE_INSTAGRAM_URL?.trim() || null
+  import.meta.env.VITE_INSTAGRAM_URL?.trim() ||
+  'https://www.instagram.com/suresh_1999_official/'
 export const FACEBOOK_URL: string | null =
-  import.meta.env.VITE_FACEBOOK_URL?.trim() || null
+  import.meta.env.VITE_FACEBOOK_URL?.trim() || 'https://facebook.com/sp.sures.3'
+export const THREADS_URL: string | null =
+  import.meta.env.VITE_THREADS_URL?.trim() ||
+  'https://www.threads.com/@suresh_1999_official'
 export const X_URL: string | null = import.meta.env.VITE_X_URL?.trim() || null
 export const TIKTOK_URL: string | null = import.meta.env.VITE_TIKTOK_URL?.trim() || null
 export const TELEGRAM_URL: string | null =

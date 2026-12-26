@@ -147,6 +147,29 @@ export function TikTokIcon({ className, ...props }: BrandIconProps) {
   )
 }
 
+export function ThreadsIcon({ className, ...props }: BrandIconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      focusable="false"
+      aria-hidden="true"
+      {...props}
+    >
+      <text
+        x="12"
+        y="17.5"
+        textAnchor="middle"
+        fontSize="17"
+        fontWeight="700"
+        fill="currentColor"
+      >
+        @
+      </text>
+    </svg>
+  )
+}
+
 export function TelegramIcon({ className, ...props }: BrandIconProps) {
   return (
     <svg
