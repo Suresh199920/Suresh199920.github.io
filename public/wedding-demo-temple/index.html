@@ -104,21 +104,11 @@ footer{text-align:center;padding:30px 20px;opacity:.75;font-size:13px}
 <div id="wishes"><div class="wish rev">💛 “Wishing you both a lifetime of love and laughter!” — Demo Guest</div></div></section>
 
 <footer>Priya &amp; Arun · 20.06.2027 · Colombo<br>Managed by Koda, an automated AI appointed by Suresh to create and post content. · suresh199920.github.io</footer>
-<button id="music" title="Music on/off" onclick="toggleMusic()">🎵</button>
 <script>
 function openDoors(){document.getElementById('doors').classList.add('open');document.getElementById('bell').style.display='none';
 for(var i=0;i<26;i++){var p=document.createElement('div');p.className='petal';p.textContent=['🌺','🌼','✨'][i%3];
 p.style.left=Math.random()*100+'vw';p.style.animationDuration=(4+Math.random()*5)+'s';p.style.animationDelay=(Math.random()*2)+'s';
 document.getElementById('doors').appendChild(p)}}
-var actx,mtimer,playing=false;
-function toggleMusic(){var b=document.getElementById('music');
-if(playing){clearInterval(mtimer);actx.close();playing=false;b.classList.remove('playing');b.textContent='🎵';return}
-actx=new (window.AudioContext||window.webkitAudioContext)();playing=true;b.classList.add('playing');b.textContent='⏸️';
-var notes=[261.6,329.6,392,523.3,392,329.6],i=0;
-function tone(){var o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=notes[i++%notes.length];
-g.gain.setValueAtTime(.0001,actx.currentTime);g.gain.exponentialRampToValueAtTime(.12,actx.currentTime+.15);
-g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+1.4);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+1.5)}
-tone();mtimer=setInterval(tone,950)}
 function rsvp(e){e.preventDefault();var w=e.target.querySelector('textarea').value.trim();
 if(w){var d=document.createElement('div');d.className='wish';d.textContent='💛 “'+w+'”';document.getElementById('wishes').prepend(d)}
 e.target.innerHTML='<h3 style="color:#ffd977;font-size:26px">🙏 நன்றி! Thank you!</h3><p>Your RSVP is received. See you at the mandapam!</p>'}
@@ -134,4 +124,81 @@ function closeLb(){document.getElementById('lightbox').style.display='none'}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.12});
 document.querySelectorAll('.rev').forEach(function(el){io.observe(el)});
-</script></body></html>
+</script>
+<style>
+#music{position:fixed;right:16px;bottom:16px;z-index:60;padding:12px 18px;border-radius:999px;border:2px solid #ffd977;background:rgba(30,10,10,.92);color:#ffd977;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,.55);font-family:inherit}
+#music.playing{background:#7a1f1f}
+</style>
+<button id="music" title="Wedding music on/off" onclick="toggleMusic(event)">🎵 Wedding Music</button>
+<script>
+/* Original wedding-mood instrumental, synthesized live (no audio file, no copyrighted recording).
+   Temple theme: nadaswaram-like reed lead with gamaka slides in raga Mohanam, veena arpeggio, tanpura drone, temple bell and soft mridangam pulse — traditional Tamil wedding mood. */
+var WM={ctx:null,on:false,timer:null,next:0,beat:0,started:false};
+var CFG={sa:293.66,beat:.58,loop:64,drone:true,bell:true,thump:true,arp:true,pad:false,bright:2400,leadType:'reed',
+chords:[[0,4,7,9],[0,4,7,12],[-3,0,4,7],[0,4,7,9]],
+melody:[[0,7,2],[2,9,2],[4,12,3],[7,9,1],[8,7,2],[10,4,2],[12,2,2],[14,0,2],
+[16,2,2],[18,4,2],[20,7,3],[23,9,1],[24,12,3],[27,14,1],[28,12,2],[30,9,2],
+[32,9,2],[34,7,2],[36,4,3],[39,2,1],[40,4,2],[42,7,2],[44,9,3],[47,7,1],
+[48,4,2],[50,2,2],[52,0,3],[55,2,1],[56,4,3],[59,7,1],[60,9,2],[62,7,2]]};
+function wmInit(){var C=WM.ctx=new (window.AudioContext||window.webkitAudioContext)();
+ WM.master=C.createGain();WM.master.gain.value=.9;
+ var comp=C.createDynamicsCompressor();WM.master.connect(comp);comp.connect(C.destination);
+ /* gentle hall: feedback delay */
+ var dly=C.createDelay(1);dly.delayTime.value=.27;var fb=C.createGain();fb.gain.value=.32;
+ var lp=C.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;
+ var wet=C.createGain();wet.gain.value=.22;
+ WM.master.connect(dly);dly.connect(lp);lp.connect(fb);fb.connect(dly);lp.connect(wet);wet.connect(comp);}
+function f(semi){return CFG.sa*Math.pow(2,semi/12)}
+function env(g,t,a,peak,dec){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+dec)}
+/* nadaswaram-like lead: reedy saw + bandpass, gamaka slide into each note, soft vibrato */
+function lead(semi,t,dur,vol){var C=WM.ctx,o=C.createOscillator(),o2=C.createOscillator(),g=C.createGain(),bp=C.createBiquadFilter(),lp=C.createBiquadFilter();
+ o.type='sawtooth';o2.type='square';var fr=f(semi);
+ o.frequency.setValueAtTime(fr*Math.pow(2,-1.2/12),t);o.frequency.exponentialRampToValueAtTime(fr,t+.16);
+ o2.frequency.setValueAtTime(fr*2*Math.pow(2,-1.2/12),t);o2.frequency.exponentialRampToValueAtTime(fr*2,t+.16);
+ var vib=C.createOscillator(),vg=C.createGain();vib.frequency.value=5.2;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(fr*.006,t+dur*.7);
+ vib.connect(vg);vg.connect(o.frequency);
+ bp.type='bandpass';bp.frequency.value=fr*3;bp.Q.value=.7;lp.type='lowpass';lp.frequency.value=3200;
+ var g2=C.createGain();g2.gain.value=.18;
+ env(g,t,.09,vol,Math.max(dur,.4));g.gain.setValueAtTime(vol,t+dur*.75);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.12);
+ o.connect(bp);o2.connect(g2);g2.connect(bp);bp.connect(lp);lp.connect(g);g.connect(WM.master);
+ o.start(t);o2.start(t);vib.start(t);o.stop(t+dur+.2);o2.stop(t+dur+.2);vib.stop(t+dur+.2)}
+/* veena / piano pluck */
+function pluck(semi,t,vol,bright){var C=WM.ctx,o=C.createOscillator(),o2=C.createOscillator(),g=C.createGain(),lp=C.createBiquadFilter();
+ o.type='triangle';o2.type='sawtooth';o.frequency.value=f(semi);o2.frequency.value=f(semi)*2;
+ lp.type='lowpass';lp.frequency.setValueAtTime(bright||2600,t);lp.frequency.exponentialRampToValueAtTime(700,t+1.1);
+ var g2=C.createGain();g2.gain.value=.12;env(g,t,.008,vol,1.5);
+ o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(WM.master);o.start(t);o2.start(t);o.stop(t+1.6);o2.stop(t+1.6)}
+/* tanpura drone string */
+function drone(semi,t){pluck(semi,t,.05,1500)}
+/* temple bell */
+function bell(t,vol){var C=WM.ctx;[1,2.76,5.4].forEach(function(m,i){var o=C.createOscillator(),g=C.createGain();
+ o.type='sine';o.frequency.value=1568*m;env(g,t,.005,(vol||.05)/(i+1),2.2);o.connect(g);g.connect(WM.master);o.start(t);o.stop(t+2.3)})}
+/* soft mridangam-like thump */
+function thump(t,vol){var C=WM.ctx,o=C.createOscillator(),g=C.createGain();o.type='sine';
+ o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(62,t+.22);env(g,t,.01,vol,.35);
+ o.connect(g);g.connect(WM.master);o.start(t);o.stop(t+.4)}
+/* warm string pad chord */
+function pad(semis,t,dur){semis.forEach(function(s){var C=WM.ctx,o=C.createOscillator(),g=C.createGain(),lp=C.createBiquadFilter();
+ o.type='sawtooth';o.frequency.value=f(s);o.detune.value=(Math.random()*8-4);lp.type='lowpass';lp.frequency.value=1100;
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.028,t+dur*.35);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(lp);lp.connect(g);g.connect(WM.master);o.start(t);o.stop(t+dur+.1)})}
+function wmSchedule(){var C=WM.ctx;while(WM.next<C.currentTime+1.2){var t=WM.next,b=WM.beat%CFG.loop,bar=Math.floor(b/8);
+ /* drone cycle Sa Pa Sa' Pa */
+ if(CFG.drone)drone([0,7,12,7][b%4]-12,t);
+ if(CFG.bell&&b%16===0)bell(t,.045);
+ if(CFG.thump&&(b%8===0||b%8===3||b%8===6))thump(t,b%8===0?.16:.09);
+ if(CFG.arp){var chord=CFG.chords[bar%CFG.chords.length];pluck(chord[b%chord.length],t,.075,CFG.bright);
+   if(b%8===0&&CFG.pad)pad(chord.map(function(s){return s-12}),t,CFG.beat*8);}
+ CFG.melody.forEach(function(n){if(n[0]===b){if(CFG.leadType==='reed')lead(n[1],t,n[2]*CFG.beat*.96,.11);
+   else pluck(n[1],t,.14,CFG.bright);}});
+ WM.next+=CFG.beat;WM.beat++}}
+function startMusic(){if(WM.on)return;if(!WM.ctx)wmInit();WM.ctx.resume();WM.on=true;WM.started=true;
+ WM.next=WM.ctx.currentTime+.08;WM.beat=0;wmSchedule();WM.timer=setInterval(wmSchedule,300);
+ var b=document.getElementById('music');b.classList.add('playing');b.textContent='⏸️ Wedding Music'}
+function stopMusic(){WM.on=false;clearInterval(WM.timer);if(WM.ctx)WM.ctx.suspend();
+ var b=document.getElementById('music');b.classList.remove('playing');b.textContent='🎵 Wedding Music'}
+function toggleMusic(e){if(e)e.stopPropagation();WM.on?stopMusic():startMusic()}
+/* music starts when the temple doors open (a user tap, so browsers allow audio) */
+var _od=openDoors;openDoors=function(){_od();startMusic()};
+</script>
+</body></html>
