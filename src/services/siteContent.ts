@@ -22,6 +22,24 @@ export interface SiteContentResult {
   error: string | null
 }
 
+function mergeSocialLinks(remote: SocialProfileLink[]): SocialProfileLink[] {
+  const verifiedPlatforms = new Set(['instagram', 'facebook', 'threads'])
+  const byPlatform = new Map<string, SocialProfileLink>()
+  for (const link of localSocial) byPlatform.set(link.platform, link)
+  for (const link of remote) {
+    const local = byPlatform.get(link.platform)
+    byPlatform.set(
+      link.platform,
+      local && verifiedPlatforms.has(link.platform)
+        ? { ...link, url: local.url, handle: local.handle, enabled: true }
+        : link,
+    )
+  }
+  return [...byPlatform.values()].sort(
+    (a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0),
+  )
+}
+
 /**
  * Load the homepage-level content (settings, preview sections and social
  * links) from Supabase. If Supabase is not configured, or the tables have not
@@ -73,7 +91,7 @@ export async function loadRemoteSiteContent(): Promise<SiteContentResult> {
       : localPreviews
 
     const social = socialResult.data?.length
-      ? camelize<SocialProfileLink[]>(socialResult.data)
+      ? mergeSocialLinks(camelize<SocialProfileLink[]>(socialResult.data))
       : localSocial
 
     return {
